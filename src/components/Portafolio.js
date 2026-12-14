@@ -2,8 +2,8 @@ import React, { useState, useEffect, useCallback, useMemo, useRef } from "react"
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { HiChevronLeft, HiChevronRight, HiArrowLeft, HiArrowRight, HiCode, HiArrowUp, HiPlay, HiChip, HiColorSwatch, HiMap, HiArrowsExpand, HiX } from "react-icons/hi";
-import { FiGithub, FiLinkedin } from "react-icons/fi";
-import { SiUnrealengine, SiBlender, SiAutodesk, SiThreedotjs, SiJavascript, SiMeta, SiWebgl } from "react-icons/si";
+import { FiGithub, FiLinkedin, FiYoutube, FiInstagram } from "react-icons/fi";
+import { SiUnrealengine, SiBlender, SiAutodesk, SiThreedotjs, SiJavascript, SiMeta, SiWebgl, SiReact, SiVite, SiTailwindcss, SiNextdotjs, SiTypescript, SiSupabase, SiPostgresql, SiPhp, SiHtml5, SiCss3, SiGithubactions, SiPwa, SiVitest, SiBun, SiZod, SiUnity, SiAndroid, SiApple, SiClaude } from "react-icons/si";
 import { useLanguage } from "../LanguageContext";
 import { playHover, playClick } from "../utils/sounds";
 import "./Portafolio.css";
@@ -66,10 +66,12 @@ import BlenderComercial from "../Assets/Projects/Blender/Comercial.webp";
 import BlenderUntitled  from "../Assets/Projects/Blender/untitled.webp";
 
 // Cubexus
-import CubexusLogo from "../Assets/Projects/Cubexus/LogoCubexus.webp";
+import CubexusPortada from "../Assets/Projects/Cubexus/Cubexus_Portada.webp";
+import CubexusHero from "../Assets/Projects/Cubexus/Cubexus_Hero.webp";
 
 // Fisica Inmersiva
-import FisicaInmersivaPortada from "../Assets/Projects/Fisica Inmmersiva/PortadaFisicaInmersiva.webp";
+import FisicaInmersivaPortada from "../Assets/Projects/Fisica Inmmersiva/FisicaInmersiva_Portada.webp";
+import FisicaInmersivaHero from "../Assets/Projects/Fisica Inmmersiva/FisicaInmersiva_Hero.webp";
 
 // Web projects
 import ARMiesLogo        from "../Assets/Projects_Web/ARMies/LogoMiesAR.webp";
@@ -88,6 +90,10 @@ import ValleAltoPortada from "../Assets/Projects_Web/Nexarq360/Proyectos_Realiza
 import ValleAltoLogo    from "../Assets/Projects_Web/Nexarq360/Proyectos_Realizados/Valle_Alto/LogoValleAlto.webp";
 import MirrinaoPortada  from "../Assets/Projects_Web/Nexarq360/Proyectos_Realizados/Reserva_De_Mirrinao/ReservaMirrinao_Portada.webp";
 import MirrinaoLogo     from "../Assets/Projects_Web/Nexarq360/Proyectos_Realizados/Reserva_De_Mirrinao/LogoReservaMirrinao.webp";
+import TierraLindaPortada from "../Assets/Projects_Web/Nexarq360/Proyectos_Realizados/Tierra_Linda_Pradera/TierraLinda_Portada.webp";
+import TierraLindaLogo    from "../Assets/Projects_Web/Nexarq360/Proyectos_Realizados/Tierra_Linda_Pradera/LogoTierraLinda.webp";
+import PortalDelRioPortada from "../Assets/Projects_Web/Nexarq360/Proyectos_Realizados/Portal_Del_Rio/PortalDelRio_Portada.webp";
+import PortalDelRioLogo    from "../Assets/Projects_Web/Nexarq360/Proyectos_Realizados/Portal_Del_Rio/LogoPortalDelRio.webp";
 import MiHogarPortada   from "../Assets/Projects_Web/MiHogar/MiHogar.webp";
 import RightTalentLogo   from "../Assets/Projects_Web/Right_Talent/LogoBlanco.webp";
 import RightTalentInside from "../Assets/Projects_Web/Right_Talent/RightTalentHero.webp";
@@ -95,8 +101,55 @@ import RightTalentBanner from "../Assets/Projects_Web/Right_Talent/RightTalentBa
 import RightTalentTeam   from "../Assets/Projects_Web/Right_Talent/RightTalentTeam.webp";
 import RightTalentShake  from "../Assets/Projects_Web/Right_Talent/RightTalentHandshake.webp";
 import WebCover         from "../Assets/Images/Web.webp";
+import KrampusBanner      from "../Assets/Projects_Web/Krampus/KrampusBanner.webp";
+import KrampusPortada     from "../Assets/Projects_Web/Krampus/KrampusPortada.webp";
+import KrampusJuego1     from "../Assets/Projects_Web/Krampus/KrampusJuego_1.webp";
+import KrampusJuego2     from "../Assets/Projects_Web/Krampus/KrampusJuego_2.webp";
+import KrampusJuego3     from "../Assets/Projects_Web/Krampus/KrampusJuego_3.webp";
+import Krampus1          from "../Assets/Projects_Web/Krampus/Krampus_1.webp";
+import Krampus2          from "../Assets/Projects_Web/Krampus/Krampus_2.webp";
+import Krampus3          from "../Assets/Projects_Web/Krampus/Krampus_3.webp";
+import Krampus4          from "../Assets/Projects_Web/Krampus/Krampus_4.webp";
+import GelatoBanner      from "../Assets/Projects_Web/GelatoAllaCrema/GelatoBanner.webp";
+import GelatoPortada     from "../Assets/Projects_Web/GelatoAllaCrema/GelatoPortada.webp";
+import Gelato1           from "../Assets/Projects_Web/GelatoAllaCrema/Gelato_1.webp";
+import Gelato2           from "../Assets/Projects_Web/GelatoAllaCrema/Gelato_2.webp";
+import Gelato3           from "../Assets/Projects_Web/GelatoAllaCrema/Gelato_3.webp";
+import Gelato4           from "../Assets/Projects_Web/GelatoAllaCrema/Gelato_4.webp";
+import WorkAndTripCard   from "../Assets/Projects_Web/WorkAndTrip/WorkAndTripCard.webp";
+import WorkAndTripPortada from "../Assets/Projects_Web/WorkAndTrip/WorkAndTripPortada.webp";
+import WorkAndTripBanner from "../Assets/Projects_Web/WorkAndTrip/WorkAndTripBanner.webp";
+import WorkAndTrip1      from "../Assets/Projects_Web/WorkAndTrip/WorkAndTrip_1.webp";
+import WorkAndTrip2      from "../Assets/Projects_Web/WorkAndTrip/WorkAndTrip_2.webp";
+import WorkAndTrip3      from "../Assets/Projects_Web/WorkAndTrip/WorkAndTrip_3.webp";
+import MiesWebCard       from "../Assets/Projects_Web/MiesGroupWeb/MiesWebCard.webp";
+import MiesWebPortada    from "../Assets/Projects_Web/MiesGroupWeb/MiesWebPortada.webp";
+import MiesWeb1          from "../Assets/Projects_Web/MiesGroupWeb/MiesWeb_1.webp";
+import MiesWeb2          from "../Assets/Projects_Web/MiesGroupWeb/MiesWeb_2.webp";
+import MiesWeb3          from "../Assets/Projects_Web/MiesGroupWeb/MiesWeb_3.webp";
+import OrbitalPortada    from "../Assets/Projects_Web/Orbital/OrbitalPortada.webp";
+import TheBrainPortada   from "../Assets/Projects_Web/TheBrain/TheBrainPortada.webp";
 
 const TOOL_ICON_MAP = [
+  { match: /^claude$/i,                   Icon: SiClaude,       color: "#D97757" },
+  { match: /^unity$/i,                    Icon: SiUnity,        color: "#ffffff" },
+  { match: /^android$/i,                  Icon: SiAndroid,      color: "#3DDC84" },
+  { match: /^ios$/i,                      Icon: SiApple,        color: "#ffffff" },
+  { match: /typescript/i,                Icon: SiTypescript,   color: "#3178C6" },
+  { match: /next\.?js/i,                 Icon: SiNextdotjs,    color: "#ffffff" },
+  { match: /react/i,                      Icon: SiReact,        color: "#61DAFB" },
+  { match: /vitest/i,                     Icon: SiVitest,       color: "#6E9F18" },
+  { match: /vite/i,                       Icon: SiVite,         color: "#A78BFA" },
+  { match: /tailwind/i,                   Icon: SiTailwindcss,  color: "#38BDF8" },
+  { match: /supabase/i,                   Icon: SiSupabase,     color: "#3ECF8E" },
+  { match: /postgres/i,                   Icon: SiPostgresql,   color: "#4169E1" },
+  { match: /^php$/i,                      Icon: SiPhp,          color: "#777BB4" },
+  { match: /^html$/i,                     Icon: SiHtml5,        color: "#E34F26" },
+  { match: /^css$/i,                      Icon: SiCss3,         color: "#1572B6" },
+  { match: /github actions/i,             Icon: SiGithubactions, color: "#2088FF" },
+  { match: /^pwa$/i,                      Icon: SiPwa,          color: "#A78BFA" },
+  { match: /^bun$/i,                      Icon: SiBun,          color: "#FBF0DF" },
+  { match: /^zod$/i,                      Icon: SiZod,          color: "#3E67B1" },
   { match: /unreal engine|uefn/i,        Icon: SiUnrealengine, color: "#3D8FFF" },
   { match: /blender|cycles|eevee/i,       Icon: SiBlender,      color: "#EA7600" },
   { match: /3ds ?max|autodesk/i,          Icon: SiAutodesk,     color: "#0696D7" },
@@ -117,8 +170,76 @@ function getToolEntry(name) {
 
 const projectsData = [
   {
+    id: 10,
+    title: "Física Inmersiva",
+    palette: ["#1d6bff", "#32dff7"],
+    cover: FisicaInmersivaPortada,
+    cardImgPos: "left center",
+    heroCover: FisicaInmersivaHero,
+    heroBgSize: "cover",
+    heroBgPos: "right center",
+    heroBgSizeMobile: "cover",
+    heroBgPosMobile: "right center",
+    images: [FisicaInmersivaPortada],
+    videos: [{ youtube: "cU95xS4isqk" }],
+    videosFirst: true,
+    links: [
+      { kind: "youtube", url: "https://www.youtube.com/@NiphosStudios", label: { es: "YouTube de NIPHOS", en: "NIPHOS on YouTube" } },
+      { kind: "instagram", url: "https://www.instagram.com/niphos_studios", label: { es: "Instagram de NIPHOS", en: "NIPHOS on Instagram" } },
+    ],
+    shortDesc: {
+      en: "Virtual-reality experience to learn physics through play, built in Unity for Meta Quest — designed for ages 10 to 18+, developed by the NIPHOS founders at the University of Manizales as a thesis and research-group project.",
+      es: "Experiencia de realidad virtual para aprender física jugando, hecha en Unity para Meta Quest — pensada para niños desde los 10 años hasta mayores de 18, desarrollada por los fundadores de NIPHOS en la Universidad de Manizales como proyecto de grado y semillero de investigación.",
+    },
+    longDesc: {
+      en: "Física Inmersiva (Immersive Physics) is a virtual-reality game that turns physics concepts into experiences you can see and explore. Instead of memorizing formulas, the player steps into a VR world where each phenomenon comes to life and is learned through play, with challenges and mechanics designed to make physics fun. It was built in Unity for Meta Quest and designed for a wide audience, from kids aged 10 up to teens and adults, so interactions had to stay intuitive for first-time headset users while still conveying real physics. The project began as the thesis and research-group project of the NIPHOS founders at the University of Manizales, giving it academic backing, and is now completed as part of the NIPHOS games catalog.",
+      es: "Física Inmersiva es un videojuego de realidad virtual que convierte los conceptos de la física en experiencias que se pueden ver y experimentar. En lugar de memorizar fórmulas, el jugador entra a un mundo en realidad virtual donde cada fenómeno cobra vida y se aprende jugando, con retos y dinámicas pensados para que la física sea divertida. Se construyó en Unity para Meta Quest y se diseñó para un público amplio, desde niños de 10 años hasta jóvenes y adultos, por lo que las interacciones debían ser intuitivas para quien usa un visor por primera vez sin dejar de transmitir física real. Nació como proyecto de grado y semillero de investigación de los fundadores de NIPHOS en la Universidad de Manizales, lo que le da respaldo académico, y hoy está terminado como parte del catálogo de videojuegos de NIPHOS.",
+    },
+    type: { en: "Educational VR Game", es: "Videojuego Educativo VR" },
+    year: "2026",
+    tools: "Unity, C#, Meta Quest",
+    tags: ["VR", "Unity", "Education", "Meta Quest", "University of Manizales"],
+    renderCredit: { en: "Developed at NIPHOS, my own studio, by {link}.", es: "Desarrollado en NIPHOS, mi propio estudio, por {link}." },
+    creditLink: { text: "Jhiguita11", url: "https://github.com/Jhiguita11" },
+    category: "3d",
+  },
+  {
+    id: 9,
+    title: "Cubexus",
+    palette: ["#e0242b", "#ffb02e"],
+    cover: CubexusPortada,
+    cardImgPos: "6% center",
+    heroCover: CubexusHero,
+    heroBgSize: "cover",
+    heroBgPos: "right center",
+    heroBgSizeMobile: "cover",
+    heroBgPosMobile: "right center",
+    images: [CubexusPortada],
+    videos: [],
+    links: [
+      { kind: "youtube", url: "https://www.youtube.com/@NiphosStudios", label: { es: "YouTube de NIPHOS", en: "NIPHOS on YouTube" } },
+      { kind: "instagram", url: "https://www.instagram.com/niphos_studios", label: { es: "Instagram de NIPHOS", en: "NIPHOS on Instagram" } },
+    ],
+    shortDesc: {
+      en: "Mobile skill and precision game by NIPHOS built in Unity for Android and iOS — a cube that never stops racing through space for stars across 5 galaxies, 50 levels and an endless mode, with full cube customization. Launching January 2027.",
+      es: "Juego móvil de habilidad y precisión de NIPHOS hecho en Unity para Android e iOS — un cubo que nunca se detiene y recorre el espacio en busca de estrellas a través de 5 galaxias, 50 niveles y un modo infinito, con personalización completa del cubo. Lanzamiento en enero de 2027.",
+    },
+    longDesc: {
+      en: "Cubexus is a skill and precision game developed at NIPHOS, my own studio, in Unity for Android and iOS. A cube travels through space in search of stars and never stops: the player controls every turn to dodge obstacles and trace the perfect route. The campaign spans 5 galaxies and 50 levels, each galaxy with its own challenges and stars to collect, and an endless mode pushes reflexes to the limit to beat the best score. Players can personalize their cube by unlocking designs, mixing colors and adding trails and effects. The core design challenge is precise control on a touch screen: with a cube that is always moving, every input has to feel immediate and readable, so each turn counts. Cubexus launches in January 2027 on Google Play and the App Store.",
+      es: "Cubexus es un juego de habilidad y precisión desarrollado en NIPHOS, mi propio estudio, en Unity para Android e iOS. Un cubo recorre el espacio en busca de estrellas y nunca se detiene: el jugador controla cada giro para esquivar obstáculos y trazar la ruta perfecta. La campaña recorre 5 galaxias y 50 niveles, cada galaxia con sus propios retos y estrellas por conseguir, y un modo infinito lleva los reflejos al límite para superar la mejor marca. El jugador puede personalizar su cubo desbloqueando diseños, combinando colores y agregando estelas y efectos. El reto central de diseño es el control preciso en pantalla táctil: con un cubo que siempre está en movimiento, cada toque tiene que sentirse inmediato y claro, porque cada giro cuenta. Cubexus llega en enero de 2027 a Google Play y App Store.",
+    },
+    type: { en: "Mobile Game — Android & iOS", es: "Videojuego Móvil — Android e iOS" },
+    year: "2027",
+    tools: "Unity, C#, Android, iOS",
+    tags: ["Unity", "Mobile", "Android", "iOS", "NIPHOS"],
+    renderCredit: { en: "Developed at NIPHOS, my own studio, by {link}.", es: "Desarrollado en NIPHOS, mi propio estudio, por {link}." },
+    creditLink: { text: "Jhiguita11", url: "https://github.com/Jhiguita11" },
+    category: "3d",
+  },
+  {
     id: 16,
     title: "MONARCA",
+    palette: ["#b08a4f", "#f1dcb4"],
     cover: MonarcaCard,
     cardImgScale: 1.22,
     cardImgOffsetY: "22px",
@@ -127,7 +248,7 @@ const projectsData = [
     /* Banner muy panorámico (2.66): con `contain` quedarían franjas enormes,
        así que en móvil se recorta hacia la derecha, donde está la mariposa. */
     heroBgPosMobile: "100% center",
-    heroGradient: "linear-gradient(to bottom, rgba(2,6,23,0.38) 0%, rgba(2,6,23,0.74) 45%, rgba(9,16,36,0.99) 100%)",
+    heroGradient: "linear-gradient(to bottom, color-mix(in srgb, var(--pj-base) 38%, transparent) 0%, color-mix(in srgb, var(--pj-base) 74%, transparent) 45%, color-mix(in srgb, var(--pj-base) 99%, transparent) 100%)",
     images: [],
     videos: [],
     renderCredit: {
@@ -152,6 +273,7 @@ const projectsData = [
   {
     id: 0,
     title: "CasaLago",
+    palette: ["#5f9e43", "#e2d3b0"],
     cover: Casalago1,
     images: [Casalago1, Casalago2, Casalago3, Casalago4, Casalago5,
              Casalago6, Casalago7, Casalago8, Casalago9, Casalago10],
@@ -178,6 +300,7 @@ const projectsData = [
   {
     id: 1,
     title: "Inferia",
+    palette: ["#c4121a", "#ff6b5e"],
     cover: Inferia1,
     images: [Inferia1],
     videos: [InferiaVideo],
@@ -198,75 +321,9 @@ const projectsData = [
     category: "3d",
   },
   {
-    id: 2,
-    title: "Herragro",
-    cover: herragro1,
-    images: [herragro1],
-    videos: [HerragroVideo],
-    shortDesc: {
-      en: "Commercial branded game for PC delivered to HERRAGRO — Colombia's leading hardware manufacturer — built in Unreal Engine 5.0 with a Blueprint game-state system, dual-perspective camera, and a construction-site environment designed end-to-end against real brand guidelines.",
-      es: "Videojuego publicitario comercial para PC entregado a HERRAGRO — el fabricante de ferreterías líder de Colombia — construido en Unreal Engine 5.0 con un sistema de estados de juego Blueprint, cámara de doble perspectiva y entorno de obra diseñado de principio a fin según especificaciones reales de marca.",
-    },
-    longDesc: {
-      en: "Herragro is an interactive branded game developed in Unreal Engine 5.0 as a commercial deliverable for HERRAGRO, one of Colombia's most recognized tool and hardware manufacturers. The player takes on the role of a construction worker navigating an industrial-themed environment, collecting 10 HERRAGRO-branded coins before the countdown timer expires. A complete game state system was architected in Blueprint — covering game initialization, session countdown logic, real-time coin collection tracking, win/loss condition evaluation, level unlock progression, and result screen display — all wired into a clean state machine ensuring consistent behavior across every session. A dual-perspective camera system was implemented with smooth runtime transitions between third-person and first-person views, managed through a Blueprint camera manager component, giving players freedom to choose their play style. The environment was modeled and dressed end-to-end to match HERRAGRO's visual identity: branded signage, product replicas, and construction props were placed with deliberate attention to logo and product visibility, functioning as a playable advertisement. Packaged and delivered as a standalone PC application ready for deployment at trade shows and brand events — demonstrating commercial-grade interactive media production from initial concept through final client handoff.",
-      es: "Herragro es un videojuego publicitario interactivo desarrollado en Unreal Engine 5.0 como entregable comercial para HERRAGRO, uno de los fabricantes de herramientas y ferretería más reconocidos de Colombia. El jugador asume el rol de un obrero de construcción que navega un entorno de temática industrial, recolectando 10 monedas con la marca HERRAGRO antes de que el cronómetro se agote. Se arquitecturó un sistema de estados de juego completo en Blueprint — cubriendo inicialización del juego, lógica de cuenta regresiva, seguimiento de recolección de monedas en tiempo real, evaluación de condición de victoria/derrota, progresión de desbloqueo de nivel y pantalla de resultados — todo conectado en una máquina de estados limpia que aseguró comportamiento consistente en cada sesión. Se implementó un sistema de cámara de doble perspectiva con transiciones fluidas entre vistas en tercera y primera persona, gestionado por un componente Blueprint de gestor de cámara. El entorno fue modelado y ambientado de principio a fin para coincidir con la identidad visual de HERRAGRO: señalización con marca, réplicas de productos y accesorios de construcción colocados con atención deliberada a la visibilidad de logos y productos, funcionando como un anuncio jugable. Empaquetado y entregado como aplicación PC standalone lista para ferias y activaciones de marca — demostrando producción de medios interactivos de nivel comercial desde el concepto inicial hasta la entrega final al cliente.",
-    },
-    type: { en: "Branded Advertising Game", es: "Videojuego Publicitario de Marca" },
-    year: "2023",
-    tools: "Unreal Engine 5.0, Blueprints, Blender, Level Design",
-    tags: ["Unreal Engine 5.0", "PC", "Branding", "Game Design", "Blueprints"],
-    renderCredit: { en: "Project carried out at MIESGROUP alongside {link}.", es: "Proyecto realizado en MIESGROUP de la mano de {link}." },
-    creditLink: { text: "Jhiguita11", url: "https://github.com/Jhiguita11" },
-    category: "3d",
-  },
-  {
-    id: 3,
-    title: "Akayu",
-    cover: Akayu2,
-    images: [Akayu2, Akayu1, Akayu3, AkayuMapa],
-    videos: [{ src: AkayuVideo, portrait: true }],
-    shortDesc: {
-      en: "Branded adventure mini-game built in UEFN for Fortnite Creative — Verse-scripted checkpoint progression, achievement triggers, and structured level design deployed live on the Fortnite platform as a real client campaign reaching millions of players.",
-      es: "Minijuego publicitario de aventura construido en UEFN para Fortnite Creative — progresión de checkpoints scriptada en Verse, triggers de logros y diseño de niveles estructurado desplegado en vivo en la plataforma Fortnite como campaña real de cliente que alcanzó millones de jugadores.",
-    },
-    longDesc: {
-      en: "Akayu is an adventure advertising mini-game developed in UEFN (Unreal Editor for Fortnite) for Fortnite Creative, deployed directly on the live Fortnite platform as a branded client campaign — reaching its massive global player base with zero installation friction. The project was scripted end-to-end using Verse alongside UEFN device logic, implementing a structured adventure level with defined objectives, multi-stage narrative, and environmental storytelling layered throughout. A checkpoint and respawn system was designed and scripted to persist player progress across the level, ensuring narrative order was maintained and progress was not lost on death. Achievement triggers and unlock events were built using Verse functions hooked into the UEFN island game loop, rewarding exploration milestones and objective completions with branded in-game feedback. The UI — objective trackers, progress indicators, and event notifications — was built using UEFN's HUD device system, designed to integrate naturally within Fortnite's existing UI layer. Level design was architected around visual storytelling: themed zones constructed to reinforce the client's brand world, with color-coded paths, branded signage, and interactive props guiding players intuitively through the experience. Demonstrates the ability to ship a complete, client-facing interactive product within the tooling and constraints of a live platform ecosystem.",
-      es: "Akayu es un minijuego publicitario de aventura desarrollado en UEFN (Unreal Editor for Fortnite) para Fortnite Creative, desplegado directamente en la plataforma Fortnite en vivo como campaña de marca para un cliente real — alcanzando su masiva base global de jugadores sin fricción de instalación. El proyecto fue scriptado de principio a fin usando Verse junto con lógica de dispositivos UEFN, implementando un nivel de aventura estructurado con objetivos definidos, narrativa de múltiples etapas y narrativa ambiental estratificada. Se diseñó y scriptó un sistema de checkpoints y respawn para persistir el progreso del jugador a través del nivel, asegurando que el orden narrativo se mantuviera y el progreso no se perdiera al morir. Los triggers de logros y eventos de desbloqueo fueron construidos usando funciones Verse enganchadas al bucle de juego de la isla UEFN, recompensando hitos de exploración y completaciones de objetivos con retroalimentación de marca en el juego. La UI — rastreadores de objetivos, indicadores de progreso y notificaciones de eventos — fue construida usando el sistema de dispositivos HUD de UEFN, diseñada para integrarse naturalmente dentro de la capa UI de Fortnite. El diseño de niveles fue arquitectado alrededor de la narrativa visual: zonas temáticas construidas para reforzar el mundo de marca del cliente, con rutas codificadas por color, señalización de marca y accesorios interactivos que guían a los jugadores intuitivamente. Demuestra la capacidad de lanzar un producto interactivo completo orientado al cliente dentro de las herramientas y limitaciones de un ecosistema de plataforma en vivo.",
-    },
-    type: { en: "Advertising Game / Fortnite Creative", es: "Juego Publicitario / Fortnite Creative" },
-    year: "2022",
-    tools: "Unreal Engine 5, UEFN, Blueprints, Level Design",
-    tags: ["Unreal Engine 5", "Fortnite", "Adventure", "Blueprints", "UEFN"],
-    renderCredit: { en: "Project carried out at MIESGROUP alongside {link}.", es: "Proyecto realizado en MIESGROUP de la mano de {link}." },
-    creditLink: { text: "Jhiguita11", url: "https://github.com/Jhiguita11" },
-    category: "3d",
-  },
-  {
-    id: 4,
-    title: "MiesFruit",
-    cover: MiesfruitPortada,
-    heroBgPos: "center 55%",
-    images: [MiesfruitPortada],
-    videos: [MiesfruitVideo],
-    shortDesc: {
-      en: "Immersive VR fruit-slashing game for Meta Quest 2 in Unreal Engine 5.2 — physics-driven saber interaction engineered from scratch in Blueprint, randomized launcher system, session scoring with VR-scale UMG HUD, and a full asset pipeline optimized for 72fps standalone performance.",
-      es: "Videojuego VR inmersivo de corte de frutas para Meta Quest 2 en Unreal Engine 5.2 — interacción de sable impulsada por física ingeniada desde cero en Blueprint, sistema de lanzador aleatorizado, puntuación con HUD UMG a escala VR y pipeline completo de assets optimizado para rendimiento standalone a 72fps.",
-    },
-    longDesc: {
-      en: "MiesFruit is an immersive VR game developed in Unreal Engine 5.2 for the Meta Quest 2, covering the full production pipeline from 3D asset creation through standalone platform delivery. The core mechanic — a physics-driven saber that slices fruits mid-air — was engineered from scratch in Blueprint: saber collision geometry was designed as a swept-volume trace running each frame, detecting intersection with fruit physics bodies and triggering procedural slice animations and particle effects on contact, producing a responsive cutting feel without runtime destructible mesh deformation. A fruit launcher system was built using a Blueprint spawning manager that randomized launch angle, velocity, and timing within tunable parameters per difficulty tier, keeping each session unpredictable. A session scoring system with real-time HUD was implemented in UMG — a visible counter and countdown timer designed at VR scale for comfortable in-headset readability — rewarding speed and precision. To meet Meta Quest 2's standalone performance constraints (72fps, mobile GPU), the full asset pipeline was optimized: geometry LODs, texture atlasing, and draw call budgets were managed throughout. 3D fruit assets were modeled, UV-unwrapped, and rigged in Blender with targeted polycount before integration into UE5. Complete VR production ownership: interaction design, Blueprint gameplay logic, VR UI, 3D content creation, and standalone platform optimization — all built and delivered as a functioning standalone application.",
-      es: "MiesFruit es un videojuego VR inmersivo desarrollado en Unreal Engine 5.2 para el Meta Quest 2, cubriendo el pipeline completo de producción desde la creación de assets 3D hasta la entrega en plataforma standalone. La mecánica central — un sable impulsado por física que corta frutas en el aire — fue ingeniada desde cero en Blueprint: la geometría de colisión del sable fue diseñada como un trazado de volumen barrido ejecutado cada fotograma, detectando intersección con cuerpos físicos de frutas y disparando animaciones de corte procedurales y efectos de partículas al contacto, produciendo sensación de corte responsiva sin deformación de malla destructible en tiempo de ejecución. Se construyó un sistema de lanzamiento de frutas usando un gestor de spawning Blueprint que aleatorizó ángulo de lanzamiento, velocidad y temporización dentro de parámetros ajustables por nivel de dificultad, manteniendo cada sesión impredecible. Se implementó un sistema de puntuación basado en sesión con HUD en tiempo real en UMG — un contador visible y cronómetro regresivo diseñado a escala VR para legibilidad cómoda desde dentro del visor — premiando velocidad y precisión. Para cumplir con las restricciones de rendimiento standalone del Meta Quest 2 (72fps, GPU móvil), el pipeline completo de assets fue optimizado: LODs de geometría, atlas de texturas y presupuestos de draw calls gestionados deliberadamente. Los assets 3D de frutas fueron modelados, desenvueltos en UV y preparados en Blender con objetivos de polígonos optimizados. Propiedad completa de producción VR: diseño de interacción, lógica de gameplay Blueprint, UI VR, creación de contenido 3D y optimización de plataforma standalone — todo construido y entregado como aplicación standalone funcional.",
-    },
-    type: { en: "VR Interactive Game", es: "Videojuego Interactivo VR" },
-    year: "2023",
-    tools: "Unreal Engine 5.2, Meta Quest 2, Blueprints, Blender",
-    tags: ["Unreal Engine 5.2", "VR", "Meta Quest 2", "Game Design", "Blueprints"],
-    renderCredit: { en: "Project carried out at MIESGROUP alongside {link}.", es: "Proyecto realizado en MIESGROUP de la mano de {link}." },
-    creditLink: { text: "Jhiguita11", url: "https://github.com/Jhiguita11" },
-    category: "3d",
-  },
-  {
     id: 6,
     title: "MiesFUT",
+    palette: ["#f26a1b", "#ffb27a"],
     cover: MiesfutPortada,
     heroBgPos: "center 35%",
     images: [MiesfutPortada],
@@ -290,6 +347,7 @@ const projectsData = [
   {
     id: 5,
     title: "MZ",
+    palette: ["#5a6fd6", "#b9c6ff"],
     cover: MZ7,
     images: [MZ7, MZ1, MZ2, MZ3, MZ4, MZ5, MZ6, MZ8],
     videos: [ MZVideo2],
@@ -312,6 +370,7 @@ const projectsData = [
   {
     id: 7,
     title: "MiesCup",
+    palette: ["#e8581a", "#e8db45"],
     cover: MiesCupPortada,
     heroBgPos: "center 35%",
     images: [MiesCupPortada],
@@ -335,6 +394,7 @@ const projectsData = [
   {
     id: 8,
     title: "Blender",
+    palette: ["#e41e2b", "#ff8080"],
     cover: BlenderComercial,
     images: [BlenderComercial, BlenderUntitled],
     videos: [],
@@ -352,11 +412,252 @@ const projectsData = [
     tags: ["Blender", "3D Modeling", "Product Viz", "Rendering", "Cycles"],
     category: "3d",
   },
-  { id: 9,  title: "Cubexus",          cover: CubexusLogo, images: [], videos: [], shortDesc: { en: "Coming soon", es: "Próximamente" }, longDesc: { en: "Coming soon", es: "Próximamente" }, type: { en: "Coming soon", es: "Próximamente" }, year: "", tools: "", tags: [], category: "3d",  comingSoon: true },
-  { id: 10, title: "Fisica Inmersiva", cover: FisicaInmersivaPortada, images: [], videos: [], shortDesc: { en: "Coming soon", es: "Próximamente" }, longDesc: { en: "Coming soon", es: "Próximamente" }, type: { en: "Coming soon", es: "Próximamente" }, year: "", tools: "", tags: [], category: "3d",  comingSoon: true },
+  {
+    id: 2,
+    title: "Herragro",
+    palette: ["#3f7fc0", "#f29a5c"],
+    cover: herragro1,
+    images: [herragro1],
+    videos: [HerragroVideo],
+    shortDesc: {
+      en: "Commercial branded game for PC delivered to HERRAGRO — Colombia's leading hardware manufacturer — built in Unreal Engine 5.0 with a Blueprint game-state system, dual-perspective camera, and a construction-site environment designed end-to-end against real brand guidelines.",
+      es: "Videojuego publicitario comercial para PC entregado a HERRAGRO — el fabricante de ferreterías líder de Colombia — construido en Unreal Engine 5.0 con un sistema de estados de juego Blueprint, cámara de doble perspectiva y entorno de obra diseñado de principio a fin según especificaciones reales de marca.",
+    },
+    longDesc: {
+      en: "Herragro is an interactive branded game developed in Unreal Engine 5.0 as a commercial deliverable for HERRAGRO, one of Colombia's most recognized tool and hardware manufacturers. The player takes on the role of a construction worker navigating an industrial-themed environment, collecting 10 HERRAGRO-branded coins before the countdown timer expires. A complete game state system was architected in Blueprint — covering game initialization, session countdown logic, real-time coin collection tracking, win/loss condition evaluation, level unlock progression, and result screen display — all wired into a clean state machine ensuring consistent behavior across every session. A dual-perspective camera system was implemented with smooth runtime transitions between third-person and first-person views, managed through a Blueprint camera manager component, giving players freedom to choose their play style. The environment was modeled and dressed end-to-end to match HERRAGRO's visual identity: branded signage, product replicas, and construction props were placed with deliberate attention to logo and product visibility, functioning as a playable advertisement. Packaged and delivered as a standalone PC application ready for deployment at trade shows and brand events — demonstrating commercial-grade interactive media production from initial concept through final client handoff.",
+      es: "Herragro es un videojuego publicitario interactivo desarrollado en Unreal Engine 5.0 como entregable comercial para HERRAGRO, uno de los fabricantes de herramientas y ferretería más reconocidos de Colombia. El jugador asume el rol de un obrero de construcción que navega un entorno de temática industrial, recolectando 10 monedas con la marca HERRAGRO antes de que el cronómetro se agote. Se arquitecturó un sistema de estados de juego completo en Blueprint — cubriendo inicialización del juego, lógica de cuenta regresiva, seguimiento de recolección de monedas en tiempo real, evaluación de condición de victoria/derrota, progresión de desbloqueo de nivel y pantalla de resultados — todo conectado en una máquina de estados limpia que aseguró comportamiento consistente en cada sesión. Se implementó un sistema de cámara de doble perspectiva con transiciones fluidas entre vistas en tercera y primera persona, gestionado por un componente Blueprint de gestor de cámara. El entorno fue modelado y ambientado de principio a fin para coincidir con la identidad visual de HERRAGRO: señalización con marca, réplicas de productos y accesorios de construcción colocados con atención deliberada a la visibilidad de logos y productos, funcionando como un anuncio jugable. Empaquetado y entregado como aplicación PC standalone lista para ferias y activaciones de marca — demostrando producción de medios interactivos de nivel comercial desde el concepto inicial hasta la entrega final al cliente.",
+    },
+    type: { en: "Branded Advertising Game", es: "Videojuego Publicitario de Marca" },
+    year: "2023",
+    tools: "Unreal Engine 5.0, Blueprints, Blender, Level Design",
+    tags: ["Unreal Engine 5.0", "PC", "Branding", "Game Design", "Blueprints"],
+    renderCredit: { en: "Project carried out at MIESGROUP alongside {link}.", es: "Proyecto realizado en MIESGROUP de la mano de {link}." },
+    creditLink: { text: "Jhiguita11", url: "https://github.com/Jhiguita11" },
+    category: "3d",
+  },
+  {
+    id: 4,
+    title: "MiesFruit",
+    palette: ["#ff7a00", "#9bd04a"],
+    cover: MiesfruitPortada,
+    heroBgPos: "center 55%",
+    images: [MiesfruitPortada],
+    videos: [MiesfruitVideo],
+    shortDesc: {
+      en: "Immersive VR fruit-slashing game for Meta Quest 2 in Unreal Engine 5.2 — physics-driven saber interaction engineered from scratch in Blueprint, randomized launcher system, session scoring with VR-scale UMG HUD, and a full asset pipeline optimized for 72fps standalone performance.",
+      es: "Videojuego VR inmersivo de corte de frutas para Meta Quest 2 en Unreal Engine 5.2 — interacción de sable impulsada por física ingeniada desde cero en Blueprint, sistema de lanzador aleatorizado, puntuación con HUD UMG a escala VR y pipeline completo de assets optimizado para rendimiento standalone a 72fps.",
+    },
+    longDesc: {
+      en: "MiesFruit is an immersive VR game developed in Unreal Engine 5.2 for the Meta Quest 2, covering the full production pipeline from 3D asset creation through standalone platform delivery. The core mechanic — a physics-driven saber that slices fruits mid-air — was engineered from scratch in Blueprint: saber collision geometry was designed as a swept-volume trace running each frame, detecting intersection with fruit physics bodies and triggering procedural slice animations and particle effects on contact, producing a responsive cutting feel without runtime destructible mesh deformation. A fruit launcher system was built using a Blueprint spawning manager that randomized launch angle, velocity, and timing within tunable parameters per difficulty tier, keeping each session unpredictable. A session scoring system with real-time HUD was implemented in UMG — a visible counter and countdown timer designed at VR scale for comfortable in-headset readability — rewarding speed and precision. To meet Meta Quest 2's standalone performance constraints (72fps, mobile GPU), the full asset pipeline was optimized: geometry LODs, texture atlasing, and draw call budgets were managed throughout. 3D fruit assets were modeled, UV-unwrapped, and rigged in Blender with targeted polycount before integration into UE5. Complete VR production ownership: interaction design, Blueprint gameplay logic, VR UI, 3D content creation, and standalone platform optimization — all built and delivered as a functioning standalone application.",
+      es: "MiesFruit es un videojuego VR inmersivo desarrollado en Unreal Engine 5.2 para el Meta Quest 2, cubriendo el pipeline completo de producción desde la creación de assets 3D hasta la entrega en plataforma standalone. La mecánica central — un sable impulsado por física que corta frutas en el aire — fue ingeniada desde cero en Blueprint: la geometría de colisión del sable fue diseñada como un trazado de volumen barrido ejecutado cada fotograma, detectando intersección con cuerpos físicos de frutas y disparando animaciones de corte procedurales y efectos de partículas al contacto, produciendo sensación de corte responsiva sin deformación de malla destructible en tiempo de ejecución. Se construyó un sistema de lanzamiento de frutas usando un gestor de spawning Blueprint que aleatorizó ángulo de lanzamiento, velocidad y temporización dentro de parámetros ajustables por nivel de dificultad, manteniendo cada sesión impredecible. Se implementó un sistema de puntuación basado en sesión con HUD en tiempo real en UMG — un contador visible y cronómetro regresivo diseñado a escala VR para legibilidad cómoda desde dentro del visor — premiando velocidad y precisión. Para cumplir con las restricciones de rendimiento standalone del Meta Quest 2 (72fps, GPU móvil), el pipeline completo de assets fue optimizado: LODs de geometría, atlas de texturas y presupuestos de draw calls gestionados deliberadamente. Los assets 3D de frutas fueron modelados, desenvueltos en UV y preparados en Blender con objetivos de polígonos optimizados. Propiedad completa de producción VR: diseño de interacción, lógica de gameplay Blueprint, UI VR, creación de contenido 3D y optimización de plataforma standalone — todo construido y entregado como aplicación standalone funcional.",
+    },
+    type: { en: "VR Interactive Game", es: "Videojuego Interactivo VR" },
+    year: "2023",
+    tools: "Unreal Engine 5.2, Meta Quest 2, Blueprints, Blender",
+    tags: ["Unreal Engine 5.2", "VR", "Meta Quest 2", "Game Design", "Blueprints"],
+    renderCredit: { en: "Project carried out at MIESGROUP alongside {link}.", es: "Proyecto realizado en MIESGROUP de la mano de {link}." },
+    creditLink: { text: "Jhiguita11", url: "https://github.com/Jhiguita11" },
+    category: "3d",
+  },
+  {
+    id: 3,
+    title: "Akayu",
+    palette: ["#2fa79f", "#f6bd6a"],
+    cover: Akayu2,
+    images: [Akayu2, Akayu1, Akayu3, AkayuMapa],
+    videos: [{ src: AkayuVideo, portrait: true }],
+    shortDesc: {
+      en: "Branded adventure mini-game built in UEFN for Fortnite Creative — Verse-scripted checkpoint progression, achievement triggers, and structured level design deployed live on the Fortnite platform as a real client campaign reaching millions of players.",
+      es: "Minijuego publicitario de aventura construido en UEFN para Fortnite Creative — progresión de checkpoints scriptada en Verse, triggers de logros y diseño de niveles estructurado desplegado en vivo en la plataforma Fortnite como campaña real de cliente que alcanzó millones de jugadores.",
+    },
+    longDesc: {
+      en: "Akayu is an adventure advertising mini-game developed in UEFN (Unreal Editor for Fortnite) for Fortnite Creative, deployed directly on the live Fortnite platform as a branded client campaign — reaching its massive global player base with zero installation friction. The project was scripted end-to-end using Verse alongside UEFN device logic, implementing a structured adventure level with defined objectives, multi-stage narrative, and environmental storytelling layered throughout. A checkpoint and respawn system was designed and scripted to persist player progress across the level, ensuring narrative order was maintained and progress was not lost on death. Achievement triggers and unlock events were built using Verse functions hooked into the UEFN island game loop, rewarding exploration milestones and objective completions with branded in-game feedback. The UI — objective trackers, progress indicators, and event notifications — was built using UEFN's HUD device system, designed to integrate naturally within Fortnite's existing UI layer. Level design was architected around visual storytelling: themed zones constructed to reinforce the client's brand world, with color-coded paths, branded signage, and interactive props guiding players intuitively through the experience. Demonstrates the ability to ship a complete, client-facing interactive product within the tooling and constraints of a live platform ecosystem.",
+      es: "Akayu es un minijuego publicitario de aventura desarrollado en UEFN (Unreal Editor for Fortnite) para Fortnite Creative, desplegado directamente en la plataforma Fortnite en vivo como campaña de marca para un cliente real — alcanzando su masiva base global de jugadores sin fricción de instalación. El proyecto fue scriptado de principio a fin usando Verse junto con lógica de dispositivos UEFN, implementando un nivel de aventura estructurado con objetivos definidos, narrativa de múltiples etapas y narrativa ambiental estratificada. Se diseñó y scriptó un sistema de checkpoints y respawn para persistir el progreso del jugador a través del nivel, asegurando que el orden narrativo se mantuviera y el progreso no se perdiera al morir. Los triggers de logros y eventos de desbloqueo fueron construidos usando funciones Verse enganchadas al bucle de juego de la isla UEFN, recompensando hitos de exploración y completaciones de objetivos con retroalimentación de marca en el juego. La UI — rastreadores de objetivos, indicadores de progreso y notificaciones de eventos — fue construida usando el sistema de dispositivos HUD de UEFN, diseñada para integrarse naturalmente dentro de la capa UI de Fortnite. El diseño de niveles fue arquitectado alrededor de la narrativa visual: zonas temáticas construidas para reforzar el mundo de marca del cliente, con rutas codificadas por color, señalización de marca y accesorios interactivos que guían a los jugadores intuitivamente. Demuestra la capacidad de lanzar un producto interactivo completo orientado al cliente dentro de las herramientas y limitaciones de un ecosistema de plataforma en vivo.",
+    },
+    type: { en: "Advertising Game / Fortnite Creative", es: "Juego Publicitario / Fortnite Creative" },
+    year: "2022",
+    tools: "Unreal Engine 5, UEFN, Blueprints, Level Design",
+    tags: ["Unreal Engine 5", "Fortnite", "Adventure", "Blueprints", "UEFN"],
+    renderCredit: { en: "Project carried out at MIESGROUP alongside {link}.", es: "Proyecto realizado en MIESGROUP de la mano de {link}." },
+    creditLink: { text: "Jhiguita11", url: "https://github.com/Jhiguita11" },
+    category: "3d",
+  },
+  {
+    id: 17,
+    title: "The Krampus Bag",
+    palette: ["#c8161d", "#ead9b5"],
+    cover: KrampusPortada,
+    heroCover: KrampusBanner,
+    images: [Krampus2, Krampus3, Krampus1, Krampus4, KrampusJuego1, KrampusJuego2, KrampusJuego3],
+    videos: [],
+    heroBgSize: "cover",
+    heroBgPos: "right center",
+    heroBgSizeMobile: "contain",
+    heroBgPosMobile: "center center",
+    url: "https://thekrampusbag.com",
+    shortDesc: {
+      en: "Interactive e-commerce launch site for The Krampus Bag, a dark-Christmas gift bag by Krampus Beer — an animated storytelling landing in HTML, CSS and JavaScript, payment-proof checkout, a code-locked secret area and a browser runner game where buyers compete for prizes on a live Supabase leaderboard.",
+      es: "Sitio interactivo de lanzamiento y venta de The Krampus Bag, la bolsa de regalo del \"lado oscuro de la Navidad\" de Krampus Beer — landing narrativa animada en HTML, CSS y JavaScript, compra con comprobante de pago, zona secreta con código y un juego runner en el navegador donde los compradores compiten por premios con ranking en vivo sobre Supabase.",
+    },
+    longDesc: {
+      en: "The Krampus Bag is the launch website for a limited-edition Christmas product by Krampus Beer: a black chained tote containing a hoodie, a Krampus Beer dark ale, Krampus Coffee and a unique access code. The site was built as an experience rather than a catalog. After an age gate (the product contains alcohol), Krampus' hand delivers the bag on screen; tapping it opens \"El Ritual\", an animated reveal of every item with close-up views and product details, followed by the pre-sale checkout. Checkout was designed for a small brand with no payment gateway: the buyer pays via bank QR, then submits size, contact data and the transfer receipt through a validated form handled by a PHP endpoint that emails the order to the store, with explicit consent and a privacy policy. Every bag carries a code that unlocks \"La guarida de Krampus\", a secret area with an oracle, a Spotify playlist loaded only on consent, and \"¡Corre! Krampus\", a holiday endless-runner built for the browser where bag owners compete for prizes: three characters, jump and slide controls for keyboard and touch, rising difficulty every 400 m, cookie shields, a tutorial, an escape mode and an infinite mode. The backend runs on Supabase with SQL migrations and RPC functions: code redemption, tokenized game sessions, server-side score submission and a public leaderboard that decides the prize winners and shows only the chosen nickname, never the email. Deployed on GitHub Pages through GitHub Actions under a custom domain.",
+      es: "The Krampus Bag es el sitio de lanzamiento de un producto navideño de edición limitada de Krampus Beer: una tote negra con cadena que trae un buso, una cerveza negra Krampus Beer, café Krampus Coffee y un código de acceso único. El sitio se construyó como una experiencia y no como un catálogo. Tras una verificación de edad (el producto incluye alcohol), la mano de Krampus entrega la bolsa en pantalla; al tocarla se abre \"El Ritual\", una revelación animada de cada producto con vistas de cerca y sus detalles, y luego la compra en preventa. La compra se diseñó para una marca pequeña sin pasarela de pagos: el cliente paga con el QR del banco y envía talla, datos de contacto y el comprobante por un formulario validado que procesa un endpoint en PHP y envía el pedido por correo a la tienda, con consentimiento explícito y política de privacidad. Cada bolsa trae un código que abre \"La guarida de Krampus\", una zona secreta con un oráculo, una playlist de Spotify que solo carga con permiso y \"¡Corre! Krampus\", un endless runner navideño para el navegador donde los dueños de la bolsa compiten por premios: tres personajes, controles de salto y deslizamiento para teclado y pantalla táctil, dificultad que sube cada 400 m, escudos con galletas, tutorial, modo escape y modo infinito. El backend corre en Supabase con migraciones SQL y funciones RPC: canje de códigos, sesiones de juego con token, envío de puntajes validado en el servidor y un ranking público que define a los ganadores de los premios y muestra solo el apodo elegido, nunca el correo. Publicado en GitHub Pages con GitHub Actions bajo dominio propio.",
+    },
+    type: { en: "E-commerce Launch & Web Game", es: "Lanzamiento E-commerce y Juego Web" },
+    year: "2026",
+    tools: "JavaScript, HTML, CSS, Supabase, PostgreSQL, PHP, GitHub Actions, Claude",
+    tags: ["E-commerce", "Web Game", "Supabase", "Storytelling", "Branding"],
+    category: "web",
+  },
+  {
+    id: 20,
+    title: "MiesGroup Web",
+    palette: ["#5b7a99", "#dbe4ee"],
+    cover: MiesWebPortada,
+    heroCover: MiesWebCard,
+    images: [MiesWebCard, MiesWeb1, MiesWeb2, MiesWeb3],
+    videos: [],
+    heroBgSize: "cover",
+    heroBgPos: "center top",
+    heroBgSizeMobile: "contain",
+    heroBgPosMobile: "center center",
+    url: "https://miesgroup3d.github.io/MiesGroup_Web/",
+    shortDesc: {
+      en: "Redesign of the MiesGroup 3D studio website in custom code — Next.js 16, TypeScript and Tailwind CSS 4 with a full-screen accordion home, filterable portfolio, embedded web games, EN/ES routing and a fully typed content layer.",
+      es: "Rediseño del sitio web del estudio 3D MiesGroup en código propio — Next.js 16, TypeScript y Tailwind CSS 4 con home en acordeón a pantalla completa, portafolio filtrable, juegos web integrados, rutas EN/ES y una capa de contenido tipada.",
+    },
+    longDesc: {
+      en: "MiesGroup Web is the redesign of miesgroup3d.com, moving the 3D visualization studio from WordPress to its own codebase, delivered as a navigable functional mockup. The home is a full-screen accordion with no scroll, one panel per service (3D Rendering, CGI Animation, 360 Virtual Tour, VR/Games, Orbital, AI, Studio, Contact) that expands on hover or tap. The projects section is a portfolio filterable by service through the URL, with each project opening in a modal from the site and as a full page from a direct link. The VR/Games section groups real-time experiences and browser games, loaded through a lazy embed component with fullscreen, restart and a postMessage protocol for load progress. Content was separated completely from the components: services, projects, games, channel videos, conferences, contact data and navigation live in typed TypeScript files, so a missing required field such as an image alt text makes the build fail before publishing. Internationalization uses English by default and Spanish under /es/, with an equivalent-route map, a flag switcher that keeps the current filter and section, hreflang tags and a bilingual sitemap. Videos use a click-to-load facade, fonts are self-hosted, the contact form is validated with Zod, and SEO includes metadata and JSON-LD. Built with Next.js 16 (App Router, Turbopack, static export), TypeScript, Tailwind CSS 4 and Motion, and deployed to GitHub Pages through GitHub Actions.",
+      es: "MiesGroup Web es el rediseño de miesgroup3d.com, que lleva al estudio de visualización 3D de WordPress a código propio, entregado como un mockup funcional navegable. La home es un acordeón a pantalla completa sin scroll, con un panel por servicio (3D Rendering, CGI Animation, 360 Virtual Tour, VR/Games, Orbital, AI, Studio, Contact) que se expande al pasar el mouse o al tocarlo. La sección de proyectos es un portafolio filtrable por servicio desde la URL, donde cada proyecto se abre en un modal dentro del sitio y como página completa desde un enlace directo. La sección VR/Games agrupa experiencias en tiempo real y juegos para el navegador, que cargan con un componente de embed diferido con pantalla completa, reinicio y un protocolo postMessage para el progreso de carga. El contenido quedó totalmente separado de los componentes: servicios, proyectos, juegos, videos del canal, conferencias, datos de contacto y navegación viven en archivos TypeScript tipados, de modo que si falta un campo obligatorio, como el texto alternativo de una imagen, el build falla antes de publicar. La internacionalización usa inglés por defecto y español bajo /es/, con un mapa de rutas equivalentes, un selector de banderas que conserva el filtro y la sección, etiquetas hreflang y un sitemap bilingüe. Los videos cargan solo al hacer clic, las fuentes están auto-alojadas, el formulario de contacto se valida con Zod y el SEO incluye metadatos y JSON-LD. Construido con Next.js 16 (App Router, Turbopack, exportación estática), TypeScript, Tailwind CSS 4 y Motion, y publicado en GitHub Pages con GitHub Actions.",
+    },
+    type: { en: "Corporate Website Redesign", es: "Rediseño de Sitio Web Corporativo" },
+    year: "2026",
+    tools: "Next.js, TypeScript, Tailwind CSS, Zod, GitHub Actions, Claude",
+    tags: ["Next.js", "TypeScript", "Bilingual", "Redesign", "MiesGroup"],
+    renderCredit: { en: "Project carried out at MIESGROUP alongside {link}.", es: "Proyecto realizado en MIESGROUP de la mano de {link}." },
+    creditLink: { text: "Jhiguita11", url: "https://github.com/Jhiguita11" },
+    category: "web",
+  },
+  {
+    id: 19,
+    title: "Work&Trip USA",
+    palette: ["#c8102e", "#6ea8ff"],
+    cover: WorkAndTripPortada,
+    heroCover: WorkAndTripBanner,
+    images: [WorkAndTripCard, WorkAndTrip1, WorkAndTrip2, WorkAndTrip3],
+    videos: [],
+    heroBgSize: "cover",
+    heroBgPos: "right center",
+    heroBgSizeMobile: "contain",
+    heroBgPosMobile: "center center",
+    url: "https://jhiguita11.github.io/WorkAndTrip/",
+    shortDesc: {
+      en: "Bilingual ES/EN landing and programs site for Work&Trip USA, an international exchange agency — vanilla HTML, CSS and JavaScript with an animated plane intro, 3D flip cards, a liquid-glass finish and accessibility built in.",
+      es: "Landing y página de programas bilingüe ES/EN para Work&Trip USA, una agencia de intercambio internacional — HTML, CSS y JavaScript puros con intro animada de avión, tarjetas que giran en 3D, acabado de cristal líquido y accesibilidad integrada.",
+    },
+    longDesc: {
+      en: "Work&Trip USA is a client presentation site for an agency that connects people with exchange, work and professional development programs in the United States: Work & Travel, J-1, Trainee and Summer Camp. It was built in plain HTML, CSS and JavaScript with no build step, so it can be hosted anywhere. The brand intro draws a plane along a single SVG path with a synced trail before revealing the hero; it plays once per session, lasts under four seconds and can be skipped. The programs page uses 3D flip cards that turn on hover on desktop and on tap on mobile, with a keyboard-accessible button, Escape to return, and deep links that open a specific program. A liquid-crystal finish adds translucent surfaces and light edges, with a reflection that follows the mouse at most once per frame and stays static on touch devices. The landing also includes process steps animated in sequence, a program comparison, testimonials and an FAQ built with native details elements that need no JavaScript. Translation is handled by a custom ES/EN dictionary that switches every text, the document language, title and accessibility labels instantly without reloading, keeping the preference in localStorage and in the URL. Accessibility was a requirement from the start: skip link, visible focus states, reduced-motion support, fallbacks for browsers without backdrop blur, and full content and links even with JavaScript off. Deployed on GitHub Pages through GitHub Actions.",
+      es: "Work&Trip USA es un sitio de presentación al cliente para una agencia que conecta personas con programas de intercambio, trabajo y desarrollo profesional en Estados Unidos: Work & Travel, J-1, Trainee y Summer Camp. Se construyó en HTML, CSS y JavaScript puros, sin compilación, para poder alojarlo en cualquier parte. La intro de marca dibuja un avión sobre una sola ruta SVG con una estela sincronizada antes de mostrar la portada; aparece una vez por sesión, dura menos de cuatro segundos y se puede saltar. La página de programas usa tarjetas que giran en 3D con el mouse en escritorio y al tocarlas en móvil, con botón accesible por teclado, Escape para volver y enlaces directos que abren un programa específico. Un acabado de cristal líquido agrega superficies translúcidas y bordes de luz, con un reflejo que sigue al mouse como máximo una vez por cuadro y queda estático en pantallas táctiles. La landing incluye además pasos del proceso animados en secuencia, comparación de programas, testimonios y preguntas frecuentes con elementos details nativos que no necesitan JavaScript. La traducción usa un diccionario ES/EN propio que cambia todos los textos, el idioma del documento, el título y las etiquetas de accesibilidad al instante y sin recargar, guardando la preferencia en localStorage y en la URL. La accesibilidad fue un requisito desde el inicio: enlace para saltar al contenido, foco visible, respeto por el movimiento reducido, alternativas para navegadores sin desenfoque y todo el contenido y los enlaces disponibles aun sin JavaScript. Publicado en GitHub Pages con GitHub Actions.",
+    },
+    type: { en: "Landing Page — Client Presentation", es: "Landing Page — Presentación al Cliente" },
+    year: "2026",
+    tools: "JavaScript, HTML, CSS, GitHub Actions, Claude",
+    tags: ["Landing Page", "Bilingual", "Animation", "Accessibility", "JavaScript"],
+    category: "web",
+  },
+  {
+    id: 18,
+    title: "Gelato Alla Crema",
+    palette: ["#17a89f", "#f4a259"],
+    cover: GelatoPortada,
+    heroCover: GelatoBanner,
+    images: [Gelato1, Gelato2, Gelato3, Gelato4],
+    videos: [],
+    heroBgSize: "cover",
+    heroBgPos: "right center",
+    heroBgSizeMobile: "contain",
+    heroBgPosMobile: "center center",
+    url: "https://jhiguita11.github.io/Gelato-Alla-Crema/",
+    shortDesc: {
+      en: "Installable offline-first PWA for taking orders at an ice-cream shop — React 19, Vite and Tailwind CSS with Supabase realtime sync, a kitchen queue with alerts, daily flavor availability and cash closing with a printable daily report.",
+      es: "PWA instalable y offline-first para tomar pedidos en una heladería — React 19, Vite y Tailwind CSS con sincronización en tiempo real en Supabase, cola de cocina con avisos, disponibilidad diaria de sabores y cierre de caja con documento del día.",
+    },
+    longDesc: {
+      en: "Gelato Alla Crema is a point-of-sale web app built for a real ice-cream shop, replacing paper tickets with a phone-first workflow. Staff sign in to open a shift, then build each order through a step-by-step configurator generated from the menu data: version and portions, container, one flavor per scoop, included sauce and toppings, paid add-ons and quantity, showing only the steps each product needs. Orders get a table, an optional customer name, a payment status kept separate from the dispatch status, and a kitchen note. The kitchen screen sorts orders by arrival with waiting-time colors, plays a sound for every new order and moves each one through Preparing, Ready and Delivered; when an order is ready, the waiter who took it gets a sound, vibration and system notification. Each day starts by asking which flavors are in the display case, and anything that runs out can be switched off live. The cash view tracks sales, pending payments, best sellers, scoops per flavor and per-staff activity, and closing the day archives it and produces a daily report the browser saves as PDF, plus JSON and CSV backups. Architecturally, every action is an operation of one pure reducer with two engines: a local mode on localStorage synced across tabs, and a shared mode on Supabase where an offline queue replays idempotent operations and realtime pushes changes to every phone in about a second, while atomic SQL functions guarantee unique order numbers and safe cash closing. Built with React 19, Vite, Tailwind CSS 4 and bun, installable as a PWA that opens without internet, tested with Vitest, and deployed by GitHub Actions only when the tests pass.",
+      es: "Gelato Alla Crema es una app web de punto de venta construida para una heladería real, que reemplaza las comandas en papel por un flujo pensado para el celular. Cada persona entra para abrir su turno y arma cada pedido con un configurador paso a paso generado desde los datos de la carta: versión y porciones, recipiente, un sabor por porción, salsa y toppings incluidos, adiciones que se cobran y cantidad, mostrando solo los pasos que cada producto necesita. Los pedidos llevan mesa, nombre opcional del cliente, un estado de pago separado del estado de despacho y una nota para cocina. La pantalla de cocina ordena los pedidos por llegada con colores según el tiempo de espera, suena con cada pedido nuevo y los pasa por En preparación, Listo y Entregado; cuando un pedido está listo, al mesero que lo tomó le llega sonido, vibración y notificación del sistema. Cada día arranca preguntando qué sabores hay en la vitrina, y lo que se agote se apaga en vivo. La caja lleva ventas, cobros pendientes, lo más vendido, porciones por sabor y actividad por persona; al cerrar el día lo archiva y genera un documento del día que el navegador guarda como PDF, además de respaldos en JSON y CSV. En arquitectura, cada acción es una operación de un mismo reducer puro con dos motores: un modo local sobre localStorage sincronizado entre pestañas, y un modo compartido sobre Supabase donde una cola offline reenvía operaciones idempotentes y el tiempo real lleva los cambios a todos los celulares en cerca de un segundo, mientras funciones SQL atómicas garantizan números de pedido únicos y un cierre de caja seguro. Hecha con React 19, Vite, Tailwind CSS 4 y bun, instalable como PWA que abre sin internet, probada con Vitest y publicada por GitHub Actions solo si las pruebas pasan.",
+    },
+    type: { en: "Point-of-Sale PWA", es: "PWA de Punto de Venta" },
+    year: "2026",
+    tools: "React, Vite, Tailwind CSS, Supabase, PWA, Vitest, bun, Claude",
+    tags: ["PWA", "React", "Supabase", "Offline-first", "Realtime"],
+    category: "web",
+  },
+  {
+    id: 12,
+    title: "NIPHOS",
+    palette: ["#64748b", "#e2e8f0"],
+    cover: NiphosCard,
+    heroCover: NiphosFondo,
+    heroBgPos: "center center",
+    heroBgSizeMobile: "contain",
+    heroBgPosMobile: "center center",
+    images: [],
+    videos: [],
+    url: "https://niphosstudio.com",
+    links: [
+      { kind: "youtube", url: "https://www.youtube.com/@NiphosStudios", label: { es: "YouTube de NIPHOS", en: "NIPHOS on YouTube" } },
+      { kind: "instagram", url: "https://www.instagram.com/niphos_studios", label: { es: "Instagram de NIPHOS", en: "NIPHOS on Instagram" } },
+    ],
+    shortDesc: {
+      en: "Own studio co-founded as a technology company — a bilingual EN/ES site built in vanilla HTML, CSS, and JavaScript on GitHub Pages, presenting NIPHOS under the tagline \"Construimos mundos\": custom software development today, video game development coming next.",
+      es: "Estudio propio cofundado como empresa de tecnología — sitio bilingüe EN/ES construido en HTML, CSS y JavaScript puros sobre GitHub Pages, que presenta a NIPHOS bajo el lema \"Construimos mundos\": desarrollo de software a medida hoy, desarrollo de videojuegos próximamente.",
+    },
+    longDesc: {
+      en: "NIPHOS is my own company, co-founded in partnership as an independent technology studio built around a single idea: \"Construimos mundos\" — we build worlds, virtual and physical alike. The studio brings software development, immersive experiences, and video game creation together under one vision, offering custom-built software solutions today with game development as the next line of work. The website was developed as its public face and shipped as a fully static site — vanilla HTML, CSS, and JavaScript with no framework, deployed on GitHub Pages under the custom domain niphosstudio.com. Keeping it framework-free was a deliberate call for a young studio: near-instant load times, nothing to maintain or patch, and zero hosting cost, while leaving full control over every animation and transition. The site is organized into four sections navigated through an arrow-driven browsing system — Software, Videojuegos, Estudio, and Contacto — with a complete ES/EN language toggle that swaps all content in place. The visual identity is deliberately minimal: a monochrome palette, the mountain-and-sun mark centered as the anchor of the composition, and clean wide-tracked typography that lets the branding carry the page without decorative noise. The Estudio section introduces both co-founders — myself as CEO and Nicolás Giraldo Tobón as CTO, both systems engineers from Universidad de Manizales — and the Contacto section, headed \"Hablemos\", routes prospective clients straight to WhatsApp with social channels on the way. Owned end-to-end: brand identity, site architecture, frontend build, bilingual content, domain setup, and deployment.",
+      es: "NIPHOS es mi propia empresa, cofundada en alianza como estudio de tecnología independiente construido alrededor de una sola idea: \"Construimos mundos\", virtuales y físicos por igual. El estudio reúne desarrollo de software, experiencias inmersivas y creación de videojuegos bajo una misma visión, ofreciendo soluciones de software a medida hoy y con el desarrollo de videojuegos como próxima línea de trabajo. El sitio web fue desarrollado como su cara pública y entregado como sitio completamente estático — HTML, CSS y JavaScript puros sin framework, desplegado en GitHub Pages bajo el dominio propio niphosstudio.com. Prescindir de framework fue una decisión deliberada para un estudio que empieza: tiempos de carga casi instantáneos, nada que mantener ni parchear y costo de hosting nulo, conservando control total sobre cada animación y transición. El sitio se organiza en cuatro secciones navegables mediante un sistema de flechas — Software, Videojuegos, Estudio y Contacto — con un toggle de idioma ES/EN completo que intercambia todo el contenido en el lugar. La identidad visual es deliberadamente mínima: paleta monocromática, la marca de montaña y sol centrada como ancla de la composición y tipografía limpia de trazo amplio que deja que la marca sostenga la página sin ruido decorativo. La sección Estudio presenta a ambos cofundadores — yo como CEO y Nicolás Giraldo Tobón como CTO, ambos ingenieros de sistemas de la Universidad de Manizales — y la sección Contacto, titulada \"Hablemos\", dirige a los clientes potenciales directamente a WhatsApp, con redes sociales en camino. Gestionado de principio a fin: identidad de marca, arquitectura del sitio, desarrollo frontend, contenido bilingüe, configuración del dominio y despliegue.",
+    },
+    type: { en: "Own Studio — Software & Games", es: "Estudio Propio — Software y Videojuegos" },
+    year: "2026",
+    tools: "JavaScript, HTML, CSS, GitHub Pages, Claude",
+    tags: ["Own Studio", "Software", "Game Dev", "Bilingual", "JavaScript"],
+    category: "web",
+  },
+  {
+    id: 15,
+    title: "Right Talent",
+    palette: ["#a8842f", "#ecd38f"],
+    cover: RightTalentLogo,
+    cardImgPos: "center center",
+    cardImgFit: "contain",
+    cardImgBg: "#0a1832",
+    cardImgScale: 1.15,
+    heroCover: RightTalentInside,
+    images: [RightTalentBanner, RightTalentTeam, RightTalentShake],
+    videos: [],
+    heroBgSize: "cover",
+    heroBgPos: "center center",
+    heroBgSizeMobile: "contain",
+    heroBgPosMobile: "center center",
+    heroGradient: "linear-gradient(to bottom, color-mix(in srgb, var(--pj-base) 10%, transparent) 0%, color-mix(in srgb, var(--pj-base) 30%, transparent) 55%, color-mix(in srgb, var(--pj-base) 90%, transparent) 100%)",
+    url: "https://rtproservices.co",
+    shortDesc: {
+      en: "Bilingual corporate website for Right Talent Pro Services, a luxury-hospitality staffing company — a static React + Vite single-page app with a premium navy-and-gold design system, full EN/ES content switching, scroll-triggered animations, animated counters, an animated intro reveal, and a multi-field contact form, shipped via GitHub Actions CI/CD to a custom domain (rtproservices.co) with forced HTTPS.",
+      es: "Sitio web corporativo bilingüe para Right Talent Pro Services, una empresa de staffing del sector hotelero de lujo — una SPA estática en React + Vite con un sistema de diseño premium azul marino y dorado, cambio total de contenido EN/ES, animaciones al hacer scroll, contadores animados, intro animado y un formulario de contacto multicampo, desplegado con CI/CD de GitHub Actions en un dominio propio (rtproservices.co) con HTTPS forzado.",
+    },
+    longDesc: {
+      en: "Right Talent is a bilingual corporate website built for Right Talent Pro Services, a company that staffs operational talent for luxury hotels and resorts. It was engineered as a fully static single-page application in React 18 + Vite (managed with bun) — no backend — keeping it fast, secure, and trivial to host, with a production bundle of roughly 54 KB of gzipped JS plus minified CSS. The frontend follows a modular architecture: one component per section with centralized content, on top of a custom design system driven by CSS variables for colors, spacing, shadows, and transitions. The premium aesthetic — inspired by the client's reference, aimbridgehospitality.com — pairs a deep-navy and gold palette with Cormorant Garamond (serif headings) and Jost (sans body), expressed through reusable buttons, cards, gold 'eyebrow' labels, badges, and forms. The page runs across twelve sections: an animated curtain intro that reveals the gold logo, a hero with a luxury-hotel backdrop and the 'Our People, Your Success.' tagline, an about section ('14 Years of Leadership') with an animated '120+ Corporate Partners' badge, a human-purpose block, the hospitality challenge laid out in four cards, the solution, a full-bleed brand banner ('The Right Talent. The Right Results.'), six service groups covering every role, animated differentiator statistics (100% / 0% / 95%), a philosophy quote, a contact section, and the footer. Key functionality includes a complete EN/ES toggle that swaps all content instantly (defaults to English and remembers the choice), directional scroll-reveal animations that replay both ways, count-up number animations, a smart navbar that pins and shrinks on scroll with a mobile hamburger menu, a seven-field contact form, and accessibility work (ARIA labels, contrast, keyboard navigation). The layout is fully responsive via clamp() typography and breakpoints at 980 / 760 / 480 px, with grids collapsing to a single column and no horizontal scroll. Delivery was owned end-to-end: a GitHub repository with GitHub Actions CI/CD that rebuilds and deploys on every push to main, SiteGround hosting, a Namecheap domain pointed via nameservers, a Let's Encrypt SSL certificate with forced HTTPS, and migrated corporate email — live in production at rtproservices.co.",
+      es: "Right Talent es un sitio web corporativo bilingüe construido para Right Talent Pro Services, una empresa que provee personal operativo a hoteles y resorts de lujo. Fue desarrollado como una single-page application totalmente estática en React 18 + Vite (gestionada con bun) — sin backend — lo que la mantiene rápida, segura y fácil de alojar, con un bundle de producción de aproximadamente 54 KB de JS comprimido más CSS minificado. El frontend sigue una arquitectura modular: un componente por sección con contenido centralizado, sobre un sistema de diseño propio impulsado por variables CSS para colores, espaciados, sombras y transiciones. La estética premium — inspirada en la referencia del cliente, aimbridgehospitality.com — combina una paleta azul marino profundo y dorado con Cormorant Garamond (serif para títulos) y Jost (sans para texto), expresada en botones, tarjetas, 'eyebrows' dorados, badges y formularios reutilizables. La página recorre doce secciones: un intro animado tipo cortina que revela el logo dorado, un hero con fondo de hotel de lujo y el eslogan 'Our People, Your Success.', una sección de quiénes somos ('14 Años de Liderazgo') con un badge animado '120+ Socios Corporativos', un bloque de propósito humano, el reto de la hospitalidad en cuatro tarjetas, la solución, un banner de marca full-bleed ('The Right Talent. The Right Results.'), seis grupos de servicios que cubren todos los roles, estadísticas diferenciadoras animadas (100% / 0% / 95%), una cita de filosofía, una sección de contacto y el footer. Entre las funcionalidades clave hay un toggle EN/ES completo que cambia todo el contenido al instante (arranca en inglés y recuerda la preferencia), animaciones de scroll direccionales que se reproducen al bajar y al subir, contadores que suben desde cero, una navbar inteligente que se fija y se reduce al hacer scroll con menú hamburguesa en móvil, un formulario de contacto de siete campos y trabajo de accesibilidad (etiquetas ARIA, contraste, navegación por teclado). El diseño es totalmente responsive mediante tipografía con clamp() y breakpoints en 980 / 760 / 480 px, con grids que colapsan a una columna y sin scroll horizontal. La entrega se gestionó de principio a fin: repositorio en GitHub con CI/CD de GitHub Actions que reconstruye y despliega en cada push a main, hosting en SiteGround, dominio de Namecheap apuntado vía nameservers, certificado SSL Let's Encrypt con HTTPS forzado y correo corporativo migrado — en vivo en producción en rtproservices.co.",
+    },
+    type: { en: "Corporate Website", es: "Sitio Web Corporativo" },
+    year: "2026",
+    tools: "React, Vite, JavaScript, CSS, bun, Claude",
+    tags: ["React", "Vite", "Bilingual", "Hospitality", "Web Design"],
+    category: "web",
+  },
   {
     id: 13,
     title: "NEXARQ 360",
+    palette: ["#c9961c", "#ffd966"],
     cover: Mies360Logo,
     cardImgFit: "contain",
     cardImgBg: "#000000",
@@ -380,7 +681,7 @@ const projectsData = [
     },
     type: { en: "360° Architectural Tour Platform", es: "Plataforma de Recorridos Arquitectónicos 360°" },
     year: "2026",
-    tools: "JavaScript, Three.js, WebGL, CSS, HTML",
+    tools: "JavaScript, Three.js, WebGL, CSS, HTML, Claude",
     tags: ["360°", "Architecture", "WebGL", "Virtual Tour", "Real Estate"],
     showcase: [
       {
@@ -389,7 +690,7 @@ const projectsData = [
         cover: ValleAltoPortada,
         logo: ValleAltoLogo,
         logoBg: "#2f2a22",
-        url: "https://constructoramelendez.com/vallealtovr/",
+        url: "https://constructoramelendez.com/vallealtorecorridovr/",
         client: "Constructora Meléndez",
         desc: {
           en: "Three independent tours inside one development: apartment Tipo A, apartment Tipo B, and a five-scene walkthrough of the amenities — letting buyers compare both layouts before visiting the sales room.",
@@ -422,12 +723,53 @@ const projectsData = [
           { en: "89 m²",        es: "89 m²" },
         ],
       },
+      {
+        key: "tierra-linda-pradera",
+        title: "Tierra Linda de la Pradera",
+        cover: TierraLindaPortada,
+        logo: TierraLindaLogo,
+        logoBg: "#1b1d22",
+        url: "https://constructoramelendez.com/tlpraderarecorridovr/",
+        client: "Constructora Meléndez",
+        desc: {
+          en: "A condominium tour that starts outside: the buyer lands on a render of the towers and common areas and enters apartment Tipo F through a hotspot, then walks the living-dining room, kitchen, balcony, study, two bedrooms and a flexible multi-purpose room.",
+          es: "Un recorrido de condominio que empieza afuera: el comprador llega a un render de las torres y las zonas comunes y entra al apartamento Tipo F desde un hotspot, para luego recorrer sala comedor, cocina, balcón, estudio, dos alcobas y un espacio de opción múltiple.",
+        },
+        specs: [
+          { en: "Apartments",          es: "Apartamentos" },
+          { en: "Tipo F · 2 bedrooms", es: "Tipo F · 2 alcobas" },
+          { en: "2 bathrooms",         es: "2 baños" },
+          { en: "68.66 m² built",      es: "68,66 m² construidos" },
+          { en: "60.90 m² private",    es: "60,90 m² privados" },
+        ],
+      },
+      {
+        key: "portal-del-rio",
+        title: "Portal del Río",
+        cover: PortalDelRioPortada,
+        logo: PortalDelRioLogo,
+        logoBg: "#1b1d22",
+        url: "https://miesgroup3d.github.io/Portal-Del-Rio/",
+        client: "Constructora Meléndez",
+        desc: {
+          en: "Three tours launched from one exterior render of the condominium, with a hotspot on each tower: apartment Tipo A with a study, the more compact Tipo B, and the amenities — pool, BBQ area, skating circuit and social hall.",
+          es: "Tres recorridos que salen de un mismo render exterior del condominio, con un hotspot en cada torre: el apartamento Tipo A con estudio, el Tipo B más compacto y las zonas comunes — piscina, BBQ, circuito de patinaje y salón social.",
+        },
+        specs: [
+          { en: "Apartments",              es: "Apartamentos" },
+          { en: "Tipo A · 69 m² · study",  es: "Tipo A · 69 m² · estudio" },
+          { en: "Tipo B · 61 m²",          es: "Tipo B · 61 m²" },
+          { en: "2 bedrooms · 2 bathrooms", es: "2 alcobas · 2 baños" },
+          { en: "4 amenity scenes",        es: "4 escenas de zonas comunes" },
+        ],
+      },
     ],
     category: "web",
   },
   {
     id: 11,
     title: "Mies AR",
+    palette: ["#6b7280", "#e5e7eb"],
     cover: ARMiesLogo,
     cardImgPos: "center center",
     cardImgBg: "#000000",
@@ -451,73 +793,34 @@ const projectsData = [
     },
     type: { en: "Web AR / Mixed Reality App", es: "App Web AR / Realidad Mixta" },
     year: "2026",
-    tools: "WebXR, Three.js, JavaScript",
+    tools: "WebXR, Three.js, JavaScript, Claude",
     tags: ["WebAR", "Mixed Reality", "3D", "Mobile", "MiesGroup"],
     renderCredit: { en: "Project carried out at MIESGROUP alongside {link}.", es: "Proyecto realizado en MIESGROUP de la mano de {link}." },
     creditLink: { text: "Jhiguita11", url: "https://github.com/Jhiguita11" },
     category: "web",
   },
-  {
-    id: 15,
-    title: "Right Talent",
-    cover: RightTalentLogo,
-    cardImgPos: "center center",
-    cardImgFit: "contain",
-    cardImgBg: "#0a1832",
-    cardImgScale: 1.15,
-    heroCover: RightTalentInside,
-    images: [RightTalentBanner, RightTalentTeam, RightTalentShake],
-    videos: [],
-    heroBgSize: "cover",
-    heroBgPos: "center center",
-    heroBgSizeMobile: "contain",
-    heroBgPosMobile: "center center",
-    heroGradient: "linear-gradient(to bottom, rgba(2,6,23,0.1) 0%, rgba(2,6,23,0.3) 55%, rgba(9,16,36,0.9) 100%)",
-    url: "https://rtproservices.co",
-    shortDesc: {
-      en: "Bilingual corporate website for Right Talent Pro Services, a luxury-hospitality staffing company — a static React + Vite single-page app with a premium navy-and-gold design system, full EN/ES content switching, scroll-triggered animations, animated counters, an animated intro reveal, and a multi-field contact form, shipped via GitHub Actions CI/CD to a custom domain (rtproservices.co) with forced HTTPS.",
-      es: "Sitio web corporativo bilingüe para Right Talent Pro Services, una empresa de staffing del sector hotelero de lujo — una SPA estática en React + Vite con un sistema de diseño premium azul marino y dorado, cambio total de contenido EN/ES, animaciones al hacer scroll, contadores animados, intro animado y un formulario de contacto multicampo, desplegado con CI/CD de GitHub Actions en un dominio propio (rtproservices.co) con HTTPS forzado.",
-    },
-    longDesc: {
-      en: "Right Talent is a bilingual corporate website built for Right Talent Pro Services, a company that staffs operational talent for luxury hotels and resorts. It was engineered as a fully static single-page application in React 18 + Vite (managed with bun) — no backend — keeping it fast, secure, and trivial to host, with a production bundle of roughly 54 KB of gzipped JS plus minified CSS. The frontend follows a modular architecture: one component per section with centralized content, on top of a custom design system driven by CSS variables for colors, spacing, shadows, and transitions. The premium aesthetic — inspired by the client's reference, aimbridgehospitality.com — pairs a deep-navy and gold palette with Cormorant Garamond (serif headings) and Jost (sans body), expressed through reusable buttons, cards, gold 'eyebrow' labels, badges, and forms. The page runs across twelve sections: an animated curtain intro that reveals the gold logo, a hero with a luxury-hotel backdrop and the 'Our People, Your Success.' tagline, an about section ('14 Years of Leadership') with an animated '120+ Corporate Partners' badge, a human-purpose block, the hospitality challenge laid out in four cards, the solution, a full-bleed brand banner ('The Right Talent. The Right Results.'), six service groups covering every role, animated differentiator statistics (100% / 0% / 95%), a philosophy quote, a contact section, and the footer. Key functionality includes a complete EN/ES toggle that swaps all content instantly (defaults to English and remembers the choice), directional scroll-reveal animations that replay both ways, count-up number animations, a smart navbar that pins and shrinks on scroll with a mobile hamburger menu, a seven-field contact form, and accessibility work (ARIA labels, contrast, keyboard navigation). The layout is fully responsive via clamp() typography and breakpoints at 980 / 760 / 480 px, with grids collapsing to a single column and no horizontal scroll. Delivery was owned end-to-end: a GitHub repository with GitHub Actions CI/CD that rebuilds and deploys on every push to main, SiteGround hosting, a Namecheap domain pointed via nameservers, a Let's Encrypt SSL certificate with forced HTTPS, and migrated corporate email — live in production at rtproservices.co.",
-      es: "Right Talent es un sitio web corporativo bilingüe construido para Right Talent Pro Services, una empresa que provee personal operativo a hoteles y resorts de lujo. Fue desarrollado como una single-page application totalmente estática en React 18 + Vite (gestionada con bun) — sin backend — lo que la mantiene rápida, segura y fácil de alojar, con un bundle de producción de aproximadamente 54 KB de JS comprimido más CSS minificado. El frontend sigue una arquitectura modular: un componente por sección con contenido centralizado, sobre un sistema de diseño propio impulsado por variables CSS para colores, espaciados, sombras y transiciones. La estética premium — inspirada en la referencia del cliente, aimbridgehospitality.com — combina una paleta azul marino profundo y dorado con Cormorant Garamond (serif para títulos) y Jost (sans para texto), expresada en botones, tarjetas, 'eyebrows' dorados, badges y formularios reutilizables. La página recorre doce secciones: un intro animado tipo cortina que revela el logo dorado, un hero con fondo de hotel de lujo y el eslogan 'Our People, Your Success.', una sección de quiénes somos ('14 Años de Liderazgo') con un badge animado '120+ Socios Corporativos', un bloque de propósito humano, el reto de la hospitalidad en cuatro tarjetas, la solución, un banner de marca full-bleed ('The Right Talent. The Right Results.'), seis grupos de servicios que cubren todos los roles, estadísticas diferenciadoras animadas (100% / 0% / 95%), una cita de filosofía, una sección de contacto y el footer. Entre las funcionalidades clave hay un toggle EN/ES completo que cambia todo el contenido al instante (arranca en inglés y recuerda la preferencia), animaciones de scroll direccionales que se reproducen al bajar y al subir, contadores que suben desde cero, una navbar inteligente que se fija y se reduce al hacer scroll con menú hamburguesa en móvil, un formulario de contacto de siete campos y trabajo de accesibilidad (etiquetas ARIA, contraste, navegación por teclado). El diseño es totalmente responsive mediante tipografía con clamp() y breakpoints en 980 / 760 / 480 px, con grids que colapsan a una columna y sin scroll horizontal. La entrega se gestionó de principio a fin: repositorio en GitHub con CI/CD de GitHub Actions que reconstruye y despliega en cada push a main, hosting en SiteGround, dominio de Namecheap apuntado vía nameservers, certificado SSL Let's Encrypt con HTTPS forzado y correo corporativo migrado — en vivo en producción en rtproservices.co.",
-    },
-    type: { en: "Corporate Website", es: "Sitio Web Corporativo" },
-    year: "2026",
-    tools: "React, Vite, JavaScript, CSS, bun",
-    tags: ["React", "Vite", "Bilingual", "Hospitality", "Web Design"],
-    category: "web",
-  },
-  {
-    id: 12,
-    title: "NIPHOS",
-    cover: NiphosCard,
-    heroCover: NiphosFondo,
-    heroBgPos: "center center",
-    heroBgSizeMobile: "contain",
-    heroBgPosMobile: "center center",
-    images: [],
-    videos: [],
-    url: "https://niphosstudio.com",
-    shortDesc: {
-      en: "Own studio co-founded as a technology company — a bilingual EN/ES site built in vanilla HTML, CSS, and JavaScript on GitHub Pages, presenting NIPHOS under the tagline \"Construimos mundos\": custom software development today, video game development coming next.",
-      es: "Estudio propio cofundado como empresa de tecnología — sitio bilingüe EN/ES construido en HTML, CSS y JavaScript puros sobre GitHub Pages, que presenta a NIPHOS bajo el lema \"Construimos mundos\": desarrollo de software a medida hoy, desarrollo de videojuegos próximamente.",
-    },
-    longDesc: {
-      en: "NIPHOS is my own company, co-founded in partnership as an independent technology studio built around a single idea: \"Construimos mundos\" — we build worlds, virtual and physical alike. The studio brings software development, immersive experiences, and video game creation together under one vision, offering custom-built software solutions today with game development as the next line of work. The website was developed as its public face and shipped as a fully static site — vanilla HTML, CSS, and JavaScript with no framework, deployed on GitHub Pages under the custom domain niphosstudio.com. Keeping it framework-free was a deliberate call for a young studio: near-instant load times, nothing to maintain or patch, and zero hosting cost, while leaving full control over every animation and transition. The site is organized into four sections navigated through an arrow-driven browsing system — Software, Videojuegos, Estudio, and Contacto — with a complete ES/EN language toggle that swaps all content in place. The visual identity is deliberately minimal: a monochrome palette, the mountain-and-sun mark centered as the anchor of the composition, and clean wide-tracked typography that lets the branding carry the page without decorative noise. The Estudio section introduces both co-founders — myself as CEO and Nicolás Giraldo Tobón as CTO, both systems engineers from Universidad de Manizales — and the Contacto section, headed \"Hablemos\", routes prospective clients straight to WhatsApp with social channels on the way. Owned end-to-end: brand identity, site architecture, frontend build, bilingual content, domain setup, and deployment.",
-      es: "NIPHOS es mi propia empresa, cofundada en alianza como estudio de tecnología independiente construido alrededor de una sola idea: \"Construimos mundos\", virtuales y físicos por igual. El estudio reúne desarrollo de software, experiencias inmersivas y creación de videojuegos bajo una misma visión, ofreciendo soluciones de software a medida hoy y con el desarrollo de videojuegos como próxima línea de trabajo. El sitio web fue desarrollado como su cara pública y entregado como sitio completamente estático — HTML, CSS y JavaScript puros sin framework, desplegado en GitHub Pages bajo el dominio propio niphosstudio.com. Prescindir de framework fue una decisión deliberada para un estudio que empieza: tiempos de carga casi instantáneos, nada que mantener ni parchear y costo de hosting nulo, conservando control total sobre cada animación y transición. El sitio se organiza en cuatro secciones navegables mediante un sistema de flechas — Software, Videojuegos, Estudio y Contacto — con un toggle de idioma ES/EN completo que intercambia todo el contenido en el lugar. La identidad visual es deliberadamente mínima: paleta monocromática, la marca de montaña y sol centrada como ancla de la composición y tipografía limpia de trazo amplio que deja que la marca sostenga la página sin ruido decorativo. La sección Estudio presenta a ambos cofundadores — yo como CEO y Nicolás Giraldo Tobón como CTO, ambos ingenieros de sistemas de la Universidad de Manizales — y la sección Contacto, titulada \"Hablemos\", dirige a los clientes potenciales directamente a WhatsApp, con redes sociales en camino. Gestionado de principio a fin: identidad de marca, arquitectura del sitio, desarrollo frontend, contenido bilingüe, configuración del dominio y despliegue.",
-    },
-    type: { en: "Own Studio — Software & Games", es: "Estudio Propio — Software y Videojuegos" },
-    year: "2026",
-    tools: "JavaScript, HTML, CSS, GitHub Pages",
-    tags: ["Own Studio", "Software", "Game Dev", "Bilingual", "JavaScript"],
-    category: "web",
-  },
   { id: 14, title: "MiHogar",          cover: MiHogarPortada,  images: [], videos: [], shortDesc: { en: "Coming soon", es: "Próximamente" }, longDesc: { en: "Coming soon", es: "Próximamente" }, type: { en: "Coming soon", es: "Próximamente" }, year: "", tools: "", tags: [], category: "web", comingSoon: true },
+  { id: 21, title: "Orbital",          cover: OrbitalPortada,  images: [], videos: [], shortDesc: { en: "Coming soon", es: "Próximamente" }, longDesc: { en: "Coming soon", es: "Próximamente" }, type: { en: "Coming soon", es: "Próximamente" }, year: "", tools: "", tags: [], category: "web", comingSoon: true },
+  { id: 22, title: "The brAIn",        cover: TheBrainPortada, images: [], videos: [], shortDesc: { en: "Coming soon", es: "Próximamente" }, longDesc: { en: "Coming soon", es: "Próximamente" }, type: { en: "Coming soon", es: "Próximamente" }, year: "", tools: "", tags: [], category: "web", comingSoon: true },
 ];
 
 /* ==================== MEDIA DECK ==================== */
 /* Galería unificada: fotos y videos en un mazo apilado */
+
+const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const ytEmbed = (id) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+
+function YouTubeFrame({ id, title }) {
+  return (
+    <iframe
+      className="pj-deck__yt"
+      src={ytEmbed(id)}
+      title={title}
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      allowFullScreen
+    />
+  );
+}
 
 const AUTOPLAY_MS = 5000;
 
@@ -627,6 +930,10 @@ function MediaDeck({ items, title, lang, ui, sectionLabel }) {
                   className={off === 0 ? "pj-deck__img--zoomable" : undefined}
                   onClick={off === 0 ? () => { playClick(); setExpanded(true); } : undefined}
                 />
+              ) : item.youtube ? (
+                off === 0 && playing
+                  ? <YouTubeFrame id={item.youtube} title={title} />
+                  : <img src={ytThumb(item.youtube)} alt={`${title} — video`} loading="lazy" />
               ) : off === 0 && playing ? (
                 <video ref={videoRef} controls autoPlay preload="metadata">
                   <source src={item.src} type="video/mp4" />
@@ -770,6 +1077,8 @@ function MediaDeck({ items, title, lang, ui, sectionLabel }) {
             >
               {activeItem.type === "image" ? (
                 <img src={activeItem.src} alt={`${title} — ${current + 1}`} />
+              ) : activeItem.youtube ? (
+                <YouTubeFrame id={activeItem.youtube} title={title} />
               ) : (
                 <video controls preload="metadata">
                   <source src={activeItem.src} type="video/mp4" />
@@ -791,6 +1100,11 @@ function MediaDeck({ items, title, lang, ui, sectionLabel }) {
 
 /* ==================== PROJECT PAGE ==================== */
 
+const hexToRgb = (hex) => {
+  const n = parseInt(hex.replace("#", ""), 16);
+  return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
+};
+
 function ProjectPage({ project, projects, lang, ui, onBack, onPrev, onNext, hasPrev, hasNext, total, currentIndex }) {
   const topRef = useRef(null);
   const [descExpanded, setDescExpanded] = useState(false);
@@ -801,9 +1115,9 @@ function ProjectPage({ project, projects, lang, ui, onBack, onPrev, onNext, hasP
     const videos = (project.videos ?? []).map((v) =>
       typeof v === "string"
         ? { type: "video", src: v }
-        : { type: "video", src: v.src, portrait: v.portrait }
+        : { type: "video", src: v.src, portrait: v.portrait, youtube: v.youtube }
     );
-    return [...images, ...videos];
+    return project.videosFirst ? [...videos, ...images] : [...images, ...videos];
   }, [project]);
 
   useEffect(() => {
@@ -821,6 +1135,19 @@ function ProjectPage({ project, projects, lang, ui, onBack, onPrev, onNext, hasP
     return () => window.removeEventListener("keydown", onKey);
   }, [onBack, onPrev, onNext, hasPrev, hasNext]);
 
+
+  // Aplica la paleta del proyecto en :root para que también la tomen
+  // los portales (visor expandido); se restaura al salir de la página.
+  useEffect(() => {
+    if (!project.palette) return undefined;
+    const root = document.documentElement.style;
+    root.setProperty("--pj-a", hexToRgb(project.palette[0]));
+    root.setProperty("--pj-b", hexToRgb(project.palette[1]));
+    return () => {
+      root.removeProperty("--pj-a");
+      root.removeProperty("--pj-b");
+    };
+  }, [project.palette]);
   return (
     <motion.div
       className="pj-page"
@@ -949,10 +1276,12 @@ function ProjectPage({ project, projects, lang, ui, onBack, onPrev, onNext, hasP
               <span className="pj-meta-label">{ui.type}</span>
               <span className="pj-meta-value">{project.type[lang]}</span>
             </div>
-            <div className="pj-meta-item">
-              <span className="pj-meta-label">{ui.year}</span>
-              <span className="pj-meta-value">{project.year}</span>
-            </div>
+            {project.year && (
+              <div className="pj-meta-item">
+                <span className="pj-meta-label">{ui.year}</span>
+                <span className="pj-meta-value">{project.year}</span>
+              </div>
+            )}
           </motion.div>
         </div>
 
@@ -1003,6 +1332,34 @@ function ProjectPage({ project, projects, lang, ui, onBack, onPrev, onNext, hasP
               <HiArrowRight size={22} />
               <span>{lang === "es" ? "Visitar sitio web" : "Visit website"}</span>
             </motion.a>
+          </motion.div>
+        )}
+
+        {/* Enlaces extra del proyecto (canales del estudio, etc.) */}
+        {project.links?.length > 0 && (
+          <motion.div
+            className="pj-page__links"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.46, duration: 0.45 }}
+          >
+            {project.links.map((link) => {
+              const Icon = link.kind === "youtube" ? FiYoutube : FiInstagram;
+              return (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`pj-page__link pj-page__link--${link.kind}`}
+                  onMouseEnter={playHover}
+                  onClick={playClick}
+                >
+                  <Icon size={18} />
+                  <span>{link.label[lang]}</span>
+                </a>
+              );
+            })}
           </motion.div>
         )}
 
@@ -1274,7 +1631,7 @@ export default function Portfolio() {
             className="portfolio-bg-preview"
             style={{ backgroundImage: hoveredProject.cover ? `url(${hoveredProject.cover})` : "none" }}
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            animate={{ opacity: 0.35 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.4 }}
           />

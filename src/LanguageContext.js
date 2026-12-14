@@ -32,7 +32,7 @@ export const translations = {
     },
     skills: {
       title: "SKILLS",
-      groups: ["Game Development", "3D / Animation", "Programming", "Editing"],
+      groups: ["Game Development", "3D / Animation", "Editing", "AI Tools", "Programming"],
     },
     portfolio: {
       myWork: "My work",
@@ -248,7 +248,7 @@ export const translations = {
     },
     skills: {
       title: "HABILIDADES",
-      groups: ["Desarrollo de Juegos", "3D / Animación", "Programación", "Edición"],
+      groups: ["Desarrollo de Juegos", "3D / Animación", "Edición", "Manejo de IA", "Programación"],
     },
     portfolio: {
       myWork: "Mis trabajos",

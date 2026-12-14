@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLanguage } from "../LanguageContext";
 import { trackPointer } from "../utils/pointer";
+import LiquidGlass from "./LiquidGlass";
 import "./Hero.css";
 
 function Hero({ setSection }) {
@@ -45,8 +46,7 @@ function Hero({ setSection }) {
   return (
     <section className="hero">
       <div className="hero-dot-grid" aria-hidden="true" />
-      <div className="hero-orb hero-orb--1" aria-hidden="true" />
-      <div className="hero-orb hero-orb--2" aria-hidden="true" />
+      <LiquidGlass className="hero-liquid" />
 
       <div className="hero-overlay">
         <h1 className="hero-title">

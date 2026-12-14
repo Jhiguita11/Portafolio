@@ -59,209 +59,319 @@
   transform-origin: center;
 }
 
-/* ===== COLUMNS GRID ===== */
-
-.skills-columns {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  position: relative;
-  z-index: 1;
-  align-items: start;
-}
-
-/* ===== GROUP CARD ===== */
-
-.skills-group-card {
-  background: rgba(10, 18, 35, 0.65);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(37, 99, 235, 0.22);
-  border-radius: 20px;
-  padding: 26px 18px 22px;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
-}
-
-.skills-group-card:hover {
-  border-color: rgba(56, 189, 248, 0.4);
-  box-shadow: 0 12px 48px rgba(37, 99, 235, 0.14);
-  transform: translateY(-4px);
-}
-
-/* ===== BADGE ===== */
-
-.group-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  background: rgba(37, 99, 235, 0.14);
-  border: 1px solid rgba(37, 99, 235, 0.35);
-  border-radius: 20px;
-  padding: 4px 11px 4px 8px;
-  font-size: 0.68rem;
+.skills-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
   color: #60a5fa;
   margin-bottom: 14px;
 }
 
-.group-badge-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #2563eb;
-  box-shadow: 0 0 8px rgba(37, 99, 235, 0.8);
-  flex-shrink: 0;
-}
+/* ===== BENTO GRID ===== */
 
-/* ===== GROUP TITLE ===== */
-
-.skills-column-title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #e2e8f0;
-  margin: 0 0 18px;
-  letter-spacing: 0.02em;
-}
-
-/* ===== SKILL BOXES — DENSE (4+ items): grid 2 cols ===== */
-
-.skills-cards {
+.sk-bento {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-areas:
+    "code code code code code code code code ai    ai    ai    ai"
+    "code code code code code code code code games games games games"
+    "threed threed threed threed threed threed edit edit edit edit edit edit";
+  gap: 18px;
 }
 
-/* ===== SKILL BOXES — SPARSE (≤3 items): single col, horizontal ===== */
+.sk-card--code   { grid-area: code; }
+.sk-card--ai     { grid-area: ai; }
+.sk-card--games  { grid-area: games; }
+.sk-card--threed { grid-area: threed; }
+.sk-card--edit   { grid-area: edit; }
 
-.skills-cards--sparse {
-  grid-template-columns: 1fr;
-  gap: 12px;
+/* ===== CARD ===== */
+
+.sk-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, rgba(15, 26, 50, 0.78), rgba(8, 14, 30, 0.72));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(96, 165, 250, 0.16);
+  border-radius: 22px;
+  padding: 24px;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.skills-cards--sparse .skill-box {
+.sk-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), transparent);
+  opacity: 0.6;
+}
+
+.sk-card:hover {
+  border-color: rgba(96, 165, 250, 0.34);
+  box-shadow: 0 18px 50px rgba(2, 8, 23, 0.55), 0 0 0 1px rgba(56, 189, 248, 0.06);
+}
+
+.sk-card--highlight {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(217, 119, 87, 0.16), transparent 55%),
+    radial-gradient(110% 90% at 0% 100%, rgba(16, 163, 127, 0.14), transparent 55%),
+    linear-gradient(160deg, rgba(15, 26, 50, 0.85), rgba(8, 14, 30, 0.78));
+  border-color: rgba(167, 139, 250, 0.28);
+}
+
+/* ===== CARD HEAD ===== */
+
+.sk-card__head {
   display: flex;
   align-items: center;
-  gap: 16px;
-  text-align: left;
-  padding: 18px 20px;
-  min-height: 72px;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
-.skills-cards--sparse .skill-icon {
-  font-size: 34px;
-  margin-bottom: 0;
+.sk-card__icon {
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
-  min-width: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-size: 19px;
+  color: #93c5fd;
+  background: rgba(37, 99, 235, 0.16);
+  border: 1px solid rgba(59, 130, 246, 0.32);
 }
 
-.skills-cards--sparse .skill-box p {
-  font-size: 0.88rem;
+.sk-card__title {
+  margin: 0;
+  font-size: 1.02rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: #f1f5f9;
   letter-spacing: 0.01em;
 }
 
-.skills-cards--sparse .skill-box:hover p {
-  color: #ffffff;
+.sk-card__count {
+  margin-left: auto;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  white-space: nowrap;
 }
 
-/* ===== SKILL BOX (base) ===== */
+/* ===== SUBGROUPS + CHIPS (Programming) ===== */
 
-.skill-box {
-  background: rgba(37, 99, 235, 0.06);
-  border: 1px solid rgba(37, 99, 235, 0.18);
-  border-radius: 14px;
-  padding: 14px 8px 12px;
-  text-align: center;
-  cursor: default;
-  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  will-change: transform;
+.sk-subgroups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 26px;
 }
 
-.skill-box:hover {
-  background: rgba(56, 189, 248, 0.08);
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 6px 24px rgba(56, 189, 248, 0.12);
+.sk-subgroup__title {
+  margin: 0 0 11px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #60a5fa;
 }
 
-.skill-icon {
-  font-size: 28px;
-  color: #ffffff;
-  margin-bottom: 8px;
+.sk-chips {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px 7px 10px;
+  border-radius: 999px;
+  background: rgba(30, 58, 138, 0.18);
+  border: 1px solid rgba(96, 165, 250, 0.16);
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+  cursor: default;
+}
+
+.sk-chip__icon {
+  display: flex;
+  font-size: 16px;
+  color: #e2e8f0;
+  transition: color 0.22s ease, filter 0.22s ease;
+}
+
+.sk-chip__name {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  white-space: nowrap;
+}
+
+.sk-chip:hover {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--brand) 12%, rgba(15, 23, 42, 0.6));
+  border-color: color-mix(in srgb, var(--brand) 55%, transparent);
+}
+
+.sk-chip:hover .sk-chip__icon {
+  color: var(--brand);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--brand) 60%, transparent));
+}
+
+.sk-chip:hover .sk-chip__name { color: #ffffff; }
+
+/* ===== TILES (small categories) ===== */
+
+.sk-tiles {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 12px;
+}
+
+.sk-tile {
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition: filter 0.25s ease, transform 0.25s ease;
+  gap: 12px;
+  min-height: 112px;
+  padding: 18px 12px;
+  border-radius: 16px;
+  background: rgba(30, 58, 138, 0.14);
+  border: 1px solid rgba(96, 165, 250, 0.14);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: default;
 }
 
-.skill-box:hover .skill-icon {
-  filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.65));
+.sk-tile__icon {
+  display: flex;
+  font-size: 34px;
+  color: #f1f5f9;
+  transition: color 0.25s ease, filter 0.25s ease, transform 0.25s ease;
 }
 
-.skill-box p {
-  font-size: 0.68rem;
-  color: #94a3b8;
-  margin: 0;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  transition: color 0.25s ease;
+.sk-tile__name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  text-align: center;
 }
 
-.skill-box:hover p {
-  color: #e2e8f0;
+.sk-tile:hover {
+  transform: translateY(-3px);
+  background: color-mix(in srgb, var(--brand) 10%, rgba(15, 23, 42, 0.6));
+  border-color: color-mix(in srgb, var(--brand) 50%, transparent);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--brand) 14%, transparent);
 }
+
+.sk-tile:hover .sk-tile__icon {
+  color: var(--brand);
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--brand) 55%, transparent));
+}
+
+.sk-tile:hover .sk-tile__name { color: #ffffff; }
+
+/* Compact horizontal tiles (AI, games) */
+.sk-tiles--row .sk-tile {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 14px;
+  min-height: 0;
+  padding: 16px 18px;
+}
+
+.sk-tiles--row .sk-tile__icon { font-size: 28px; }
+.sk-tiles--row .sk-tile__name { text-align: left; font-size: 0.88rem; }
 
 /* ===== RESPONSIVE ===== */
 
-@media (max-width: 1024px) {
-  .skills-columns {
+@media (max-width: 1200px) {
+  .sk-bento {
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    grid-template-areas:
+      "code code"
+      "ai games"
+      "threed edit";
   }
 }
 
 @media (max-width: 768px) {
   .skills-section {
-    padding: 40px 20px 60px;
+    padding: 84px 18px 60px;
   }
 
   .skills-header {
-    margin-bottom: 36px;
+    margin-bottom: 32px;
   }
 
-  .skills-columns {
-    grid-template-columns: repeat(2, 1fr);
+  .sk-bento {
+    grid-template-columns: 1fr;
+    grid-template-areas: "ai" "code" "games" "threed" "edit";
     gap: 14px;
   }
 
-  .skills-group-card {
-    padding: 20px 14px 16px;
+  .sk-card {
+    padding: 20px 18px;
+    border-radius: 18px;
   }
 
-  .skills-column-title {
-    font-size: 0.85rem;
-  }
-
-  .skills-cards {
-    gap: 8px;
-  }
-
-  .skill-box {
-    padding: 12px 6px 10px;
-  }
-
-  .skill-icon {
-    font-size: 24px;
-  }
-
-  .skill-box p {
-    font-size: 0.6rem;
-  }
-}
-
-@media (max-width: 420px) {
-  .skills-columns {
+  .sk-subgroups {
     grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .sk-tiles {
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 10px;
+  }
+
+  .sk-tile {
+    min-height: 96px;
+    padding: 14px 8px;
+  }
+
+  .sk-tile__icon { font-size: 28px; }
+  .sk-tile__name { font-size: 0.74rem; }
+
+  /* Count moves under the title so long titles don't wrap */
+  .sk-card__head {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .sk-card__title {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sk-card__count {
+    flex-basis: 100%;
+    margin-left: 50px;
+    margin-top: -6px;
+  }
+
+  /* AI / games tiles stack vertically like the rest on mobile */
+  .sk-tiles--row .sk-tile {
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 8px;
+  }
+
+  .sk-tiles--row .sk-tile__name {
+    text-align: center;
+    font-size: 0.78rem;
   }
 }

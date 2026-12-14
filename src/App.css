@@ -2,6 +2,20 @@
   box-sizing: border-box;
 }
 
+:root {
+  /* Receta "liquid glass" para botones: brillo superior + filos de luz */
+  --glass-sheen: linear-gradient(180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.06) 46%,
+    rgba(255, 255, 255, 0) 54%,
+    rgba(255, 255, 255, 0.05) 100%);
+  --glass-hl:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 0 14px rgba(255, 255, 255, 0.05);
+  --glass-blur: blur(14px) saturate(170%);
+}
+
 body {
   margin: 0;
   font-family: "Poppins", sans-serif;
@@ -12,24 +26,50 @@ body {
   display: flex;
   position: relative;
   min-height: 100vh;
-  background: linear-gradient(135deg, #020617, #0f172a);
+  background:
+    radial-gradient(60vw 50vh at 0% 0%, rgba(37, 99, 235, 0.28), transparent 70%),
+    radial-gradient(40vw 40vh at 0% 100%, rgba(14, 165, 233, 0.18), transparent 70%),
+    linear-gradient(135deg, #020617, #0f172a);
 }
 
 /* ===== Content area ===== */
 .content {
-  margin-left: 260px;
-  width: calc(100% - 260px);
+  /* La barra flota encima: el contenido ocupa todo el ancho y cada
+     sección reserva 260px de barra + 14px de separación a cada lado */
+  --sb-space: 288px;
+  width: 100%;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f172a, #020617);
+  background: #020617;
   overflow-x: hidden;
   overflow-y: auto;
-  transition: margin-left 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-              width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: none;
+}
+
+/* El espacio de la barra es un borde transparente de la sección: su fondo
+   se pinta también debajo (background-origin: border-box), así no queda
+   una costura entre la zona de la barra y la sección */
+.content > div > * {
+  border-left: var(--sb-space) solid transparent;
+  background-origin: border-box;
+  transition: border-left-width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* El portafolio recorta su desborde (overflow-x: hidden) en el borde de
+   relleno: ahí el espacio de la barra va como padding para que sus fondos
+   a sangre (vista previa al pasar el mouse, selector 3D/Web) no se corten */
+.content > div > .portfolio-section {
+  border-left-width: 0;
+  padding-left: var(--sb-space);
+  transition: padding-left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* En una página de proyecto, el fondo bajo la barra toma la paleta */
+.content > div > *:has(.pj-page) {
+  background: var(--pj-base, #020617);
 }
 
 .content.sidebar-collapsed {
-  margin-left: 60px;
-  width: calc(100% - 60px);
+  --sb-space: 96px;
 }
 
 /* ===== Sections ===== */
@@ -51,11 +91,13 @@ body {
   justify-content: center;
   cursor: pointer;
   font-size: 1.3rem;
-  color: #93c5fd;
-  background: rgba(4, 11, 20, 0.92);
-  border: 1px solid rgba(37, 99, 235, 0.4);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  color: #dbeafe;
+  border-radius: 14px;
+  background: var(--glass-sheen), rgba(15, 30, 70, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-hl), 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 /* ===== Mobile sidebar overlay ===== */
@@ -73,7 +115,7 @@ body {
      reservarle ancho para que las secciones usen la pantalla entera */
   .content,
   .content.sidebar-collapsed {
-    margin-left: 0;
+    --sb-space: 0px;
     width: 100%;
   }
 
