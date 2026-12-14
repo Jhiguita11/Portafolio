@@ -394,7 +394,7 @@ const projectsData = [
   {
     id: 8,
     title: "Blender",
-    palette: ["#e41e2b", "#ff8080"],
+    palette: ["#ea7600", "#ffb066"],
     cover: BlenderComercial,
     images: [BlenderComercial, BlenderUntitled],
     videos: [],
